@@ -1,0 +1,124 @@
+<script setup lang="ts">
+// Отзывы (CONTEXT §4): агрегат рейтинга + карточки с Карт + ссылка на источник (доверие).
+import { reviews } from '~/constants/reviews'
+
+const business = useBusinessInfo()
+</script>
+
+<template>
+  <section id="otzyvy" class="section reviews">
+    <div class="container">
+      <div v-reveal class="section-head">
+        <p class="section-kicker">Отзывы</p>
+        <h2>Что говорят клиенты</h2>
+        <div class="reviews__aggregate">
+          <UBadge tone="accent">
+            <UIcon name="star" :size="13" />
+            {{ business.rating.value }}
+          </UBadge>
+          <span class="reviews__meta">
+            {{ business.rating.count }} оценок ·
+            {{ business.rating.reviewsCount }}
+            {{ pluralizeRu(business.rating.reviewsCount, ['отзыв', 'отзыва', 'отзывов']) }} на
+            <a :href="business.links.yandexMaps" target="_blank" rel="noopener">Яндекс.Картах</a>
+          </span>
+        </div>
+      </div>
+
+      <ul class="reviews__grid">
+        <li v-for="review in reviews" :key="review.author + review.date" v-reveal class="review-card">
+          <div class="review-card__stars" aria-hidden="true">
+            <UIcon v-for="i in 5" :key="i" name="star" :size="14" />
+          </div>
+          <p class="review-card__text">{{ review.text }}</p>
+          <footer class="review-card__footer">
+            <span class="review-card__author">{{ review.author }}</span>
+            <time class="review-card__date" :datetime="review.date">
+              {{ formatDateRu(review.date) }}
+            </time>
+          </footer>
+        </li>
+      </ul>
+    </div>
+  </section>
+</template>
+
+<style lang="scss" scoped>
+.reviews {
+  background: var(--c-surface);
+}
+
+.reviews__aggregate {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.reviews__meta {
+  color: var(--c-text-muted);
+  font-size: var(--fs-small);
+}
+
+.reviews__grid {
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--c-bg);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-m);
+}
+
+.review-card__stars {
+  display: flex;
+  gap: 2px;
+  color: var(--c-gold);
+}
+
+.review-card__text {
+  color: var(--c-text-muted);
+  font-size: var(--fs-small);
+  line-height: 1.7;
+}
+
+.review-card__footer {
+  margin-top: auto;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.review-card__author {
+  font-weight: 600;
+  font-size: var(--fs-small);
+}
+
+.review-card__date {
+  color: var(--c-text-muted);
+  font-size: var(--fs-small);
+}
+
+@media (min-width: 680px) {
+  .reviews__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1080px) {
+  .reviews__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+</style>

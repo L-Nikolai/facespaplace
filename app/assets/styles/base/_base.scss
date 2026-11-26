@@ -87,6 +87,50 @@ a {
   margin-inline: auto;
 }
 
+// Утилиты секций (mobile-first: вертикальный ритм растёт с шириной)
+.section {
+  padding-block: var(--space-6);
+}
+
+.section-head {
+  max-width: 640px;
+  margin-bottom: var(--space-5);
+}
+
+.section-kicker {
+  color: var(--c-accent-dark);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: var(--fs-small);
+}
+
+.section-lead {
+  margin-top: var(--space-2);
+  color: var(--c-text-muted);
+  line-height: 1.7;
+}
+
+// v-reveal (plugins/reveal.ts): мягкое появление при скролле
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity var(--dur-reveal) var(--ease-out),
+    transform var(--dur-reveal) var(--ease-out);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (width >= 768px) {
+  .section {
+    padding-block: var(--space-7);
+  }
+}
+
 // Мягкие анимации с уважением к reduced motion (CONTEXT §5)
 @media (prefers-reduced-motion: reduce) {
   *,

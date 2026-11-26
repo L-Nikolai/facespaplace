@@ -16,22 +16,12 @@ export interface BookingRequest {
   comment?: string
 }
 
-function formatHumanDate(isoDate: string): string {
-  const [year, month, day] = isoDate.split('-').map(Number)
-  if (!year || !month || !day) return isoDate
-  const months = [
-    'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
-    'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря',
-  ]
-  return `${day} ${months[month - 1]}`
-}
-
 function buildMessage(request: BookingRequest): string {
   const parts = [`Здравствуйте! Хочу записаться на «${request.serviceName}»`]
   if (request.date && request.time) {
-    parts.push(`${formatHumanDate(request.date)} в ${request.time}`)
+    parts.push(`${formatDateRu(request.date)} в ${request.time}`)
   } else if (request.date) {
-    parts.push(formatHumanDate(request.date))
+    parts.push(formatDateRu(request.date))
   }
   if (request.name) parts.push(`, ${request.name}`)
   if (request.comment) parts.push(`. ${request.comment}`)

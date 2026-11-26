@@ -15,6 +15,13 @@ useSchemaOrg()
           Face<span class="site-header__logo-accent">Spa</span>Place
         </NuxtLink>
 
+        <nav class="site-header__nav" aria-label="Основная навигация">
+          <a href="#uslugi">Услуги</a>
+          <a href="#master">Обо мне</a>
+          <a href="#otzyvy">Отзывы</a>
+          <a href="#kontakty">Контакты</a>
+        </nav>
+
         <div class="site-header__actions">
           <a class="site-header__phone" :href="`tel:${business.phone.tel}`">
             {{ business.phone.display }}
@@ -64,6 +71,8 @@ useSchemaOrg()
         </p>
       </div>
     </footer>
+
+    <BookingBar />
   </div>
 </template>
 
@@ -82,6 +91,23 @@ useSchemaOrg()
     justify-content: space-between;
     gap: var(--space-3);
     padding-block: var(--space-3);
+  }
+
+  &__nav {
+    display: none;
+    gap: var(--space-4);
+
+    a {
+      color: var(--c-text);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: var(--fs-small);
+      transition: color var(--dur-fast) var(--ease-out);
+
+      &:hover {
+        color: var(--c-accent-dark);
+      }
+    }
   }
 
   &__logo {
@@ -119,6 +145,19 @@ useSchemaOrg()
     &__phone {
       display: none;
     }
+  }
+
+  @media (min-width: 900px) {
+    &__nav {
+      display: flex;
+    }
+  }
+}
+
+// Место под sticky BookingBar на мобильных
+.page {
+  @media (max-width: 767px) {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
   }
 }
 
