@@ -50,12 +50,14 @@ const { whatsappLink } = useBooking()
 
       <ul class="hero__categories">
         <li v-for="category in serviceCategories" :key="category.id" class="hero__category">
-          <span class="hero__category-name">{{ category.name }}</span>
-          <span class="hero__category-price">от {{ formatPrice(category.fromPrice) }} ₽</span>
-          <span class="hero__category-count">
-            {{ category.serviceSlugs.length }}
-            {{ pluralizeRu(category.serviceSlugs.length, ['услуга', 'услуги', 'услуг']) }}
-          </span>
+          <NuxtLink to="/uslugi" class="hero__category-link">
+            <span class="hero__category-name">{{ category.name }}</span>
+            <span class="hero__category-price">от {{ formatPrice(category.fromPrice) }} ₽</span>
+            <span class="hero__category-count">
+              {{ category.serviceSlugs.length }}
+              {{ pluralizeRu(category.serviceSlugs.length, ['услуга', 'услуги', 'услуг']) }}
+            </span>
+          </NuxtLink>
         </li>
         <li class="hero__category hero__category--more">Подарочные сертификаты</li>
         <li class="hero__category hero__category--more">Уходы и удаление милиумов</li>
@@ -139,6 +141,14 @@ const { whatsappLink } = useBooking()
   &__category:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow-card-hover);
+  }
+
+  &__category-link {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    color: inherit;
+    text-decoration: none;
   }
 
   &__category-name {

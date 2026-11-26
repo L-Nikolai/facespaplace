@@ -1,0 +1,154 @@
+<script setup lang="ts">
+// Отзывы (CONTEXT §4): полный список курируемых отзывов + ссылка на источник.
+import { reviews } from '~/constants/reviews'
+
+const business = useBusinessInfo()
+
+useSeoMeta({
+  title: 'Отзывы о кабинете FaceSpaPlace — рейтинг 5.0 на Яндекс.Картах',
+  description:
+    '91 отзыв с рейтингом 5.0 о косметологе FaceSpaPlace: чистки, массажи лица, пилинги, брови и ресницы. Читайте реальные отзывы клиентов на Яндекс.Картах.',
+  ogTitle: 'Отзывы клиентов — FaceSpaPlace',
+  ogDescription: `Рейтинг ${business.rating.value} — ${business.rating.count} оценок на Яндекс.Картах.`,
+})
+</script>
+
+<template>
+  <main class="section">
+    <div class="container">
+      <UBreadcrumbs :items="[{ name: 'Главная', to: '/' }, { name: 'Отзывы' }]" />
+
+      <header class="reviews-head">
+        <p class="section-kicker">Отзывы</p>
+        <h1>Что говорят клиенты</h1>
+        <div class="reviews-head__aggregate">
+          <UBadge tone="accent">
+            <UIcon name="star" :size="13" />
+            {{ business.rating.value }}
+          </UBadge>
+          <span class="reviews-head__meta">
+            {{ business.rating.count }} оценок ·
+            {{ business.rating.reviewsCount }}
+            {{ pluralizeRu(business.rating.reviewsCount, ['отзыв', 'отзыва', 'отзывов']) }} на
+            <a :href="business.links.yandexMaps" target="_blank" rel="noopener">Яндекс.Картах</a>
+          </span>
+        </div>
+      </header>
+
+      <ul class="reviews-grid">
+        <li v-for="review in reviews" :key="review.author + review.date" v-reveal class="review-card">
+          <div class="review-card__stars" aria-hidden="true">
+            <UIcon v-for="i in 5" :key="i" name="star" :size="14" />
+          </div>
+          <p class="review-card__text">{{ review.text }}</p>
+          <footer class="review-card__footer">
+            <span class="review-card__author">{{ review.author }}</span>
+            <time class="review-card__date" :datetime="review.date">
+              {{ formatDateRu(review.date) }}
+            </time>
+          </footer>
+        </li>
+      </ul>
+
+      <p class="reviews-source">
+        Отзывы публикуются по открытой карточке организации на Яндекс.Картах:
+        <a :href="business.links.yandexMaps" target="_blank" rel="noopener">
+          читать все {{ business.rating.reviewsCount }} отзывов
+        </a>
+      </p>
+    </div>
+  </main>
+</template>
+
+<style lang="scss" scoped>
+.reviews-head {
+  margin-top: var(--space-4);
+  max-width: 640px;
+}
+
+.reviews-head h1 {
+  margin-top: var(--space-3);
+  font-family: var(--font-heading);
+  font-size: var(--fs-h1);
+}
+
+.reviews-head__aggregate {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.reviews-head__meta {
+  color: var(--c-text-muted);
+  font-size: var(--fs-small);
+}
+
+.reviews-grid {
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  height: 100%;
+  padding: var(--space-4);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-m);
+}
+
+.review-card__stars {
+  display: flex;
+  gap: 2px;
+  color: var(--c-gold);
+}
+
+.review-card__text {
+  color: var(--c-text-muted);
+  line-height: 1.7;
+}
+
+.review-card__footer {
+  margin-top: auto;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.review-card__author {
+  font-weight: 600;
+  font-size: var(--fs-small);
+}
+
+.review-card__date {
+  color: var(--c-text-muted);
+  font-size: var(--fs-small);
+}
+
+.reviews-source {
+  margin-top: var(--space-5);
+  color: var(--c-text-muted);
+  font-size: var(--fs-small);
+}
+
+@media (width >= 680px) {
+  .reviews-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (width >= 1080px) {
+  .reviews-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+</style>

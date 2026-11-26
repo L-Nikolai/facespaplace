@@ -78,16 +78,21 @@ function selectCategory(id: string | null) {
             </span>
           </div>
 
-          <UButton
-            class="service-card__cta"
-            variant="outline"
-            :href="buildWhatsappLink({ serviceName: service.name })"
-            target="_blank"
-            rel="noopener"
-          >
-            <UIcon name="whatsapp" :size="16" />
-            Записаться
-          </UButton>
+          <div class="service-card__footer">
+            <UButton
+              class="service-card__cta"
+              variant="outline"
+              :href="buildWhatsappLink({ serviceName: service.name })"
+              target="_blank"
+              rel="noopener"
+            >
+              <UIcon name="whatsapp" :size="16" />
+              Записаться
+            </UButton>
+            <NuxtLink :to="`/uslugi/${service.slug}`" class="service-card__more">
+              Подробнее →
+            </NuxtLink>
+          </div>
         </li>
       </ul>
 
@@ -217,9 +222,28 @@ function selectCategory(id: string | null) {
   font-size: var(--fs-small);
 }
 
-.service-card__cta {
+.service-card__footer {
   margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.service-card__cta {
   align-self: flex-start;
+}
+
+.service-card__more {
+  color: var(--c-accent-dark);
+  font-weight: 600;
+  font-size: var(--fs-small);
+  text-decoration: none;
+}
+
+.service-card__more:hover {
+  color: var(--c-accent-deep);
+  text-decoration: underline;
 }
 
 @media (min-width: 680px) {

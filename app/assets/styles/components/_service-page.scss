@@ -1,0 +1,175 @@
+// Стили страницы услуги (ServiceDetail.vue) — вынесены из scoped-блока.
+.service-page {
+  &-header {
+    margin-top: var(--space-4);
+  }
+
+  &-title {
+    margin-top: var(--space-3);
+    font-family: var(--font-heading);
+    font-size: var(--fs-h1);
+    line-height: 1.15;
+  }
+
+  &-lead {
+    margin-top: var(--space-3);
+    max-width: 40rem;
+    color: var(--c-text-muted);
+    line-height: 1.7;
+  }
+
+  &-pricing {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+
+  &-price {
+    font-size: 1.75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--c-accent-deep);
+  }
+
+  &-market {
+    color: var(--c-text-muted);
+    font-size: var(--fs-small);
+  }
+
+  &-columns {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+  }
+
+  &-block {
+    padding: var(--space-4);
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius-m);
+  }
+
+  &-block h2 {
+    font-family: var(--font-heading);
+    font-size: var(--fs-h3);
+  }
+
+  &-list {
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  &-list li {
+    display: flex;
+    gap: var(--space-2);
+    align-items: flex-start;
+    color: var(--c-text-muted);
+    line-height: 1.6;
+  }
+
+  &-list svg {
+    color: var(--c-accent-dark);
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+
+  &-note {
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-start;
+    margin-top: var(--space-5);
+    padding: var(--space-4);
+    background: var(--c-accent-light);
+    border-radius: var(--radius-m);
+    color: var(--c-accent-deep);
+    line-height: 1.6;
+  }
+
+  &-note svg {
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  &-disclaimer {
+    margin-top: var(--space-3);
+    color: var(--c-text-muted);
+    font-size: var(--fs-small);
+  }
+
+  &-related {
+    margin-top: var(--space-6);
+  }
+
+  &-related h2 {
+    font-family: var(--font-heading);
+    font-size: var(--fs-h3);
+  }
+
+  &-related-grid {
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  &-related-card {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: var(--space-3) var(--space-4);
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius-m);
+    text-decoration: none;
+    transition:
+      transform var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out);
+  }
+
+  &-related-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  &-related-name {
+    font-weight: 600;
+    color: var(--c-text);
+  }
+
+  &-related-price {
+    color: var(--c-accent-dark);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &-actions {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+}
+
+@media (width >= 560px) {
+  .service-page-actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+
+@media (width >= 680px) {
+  .service-page-columns {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .service-page-related-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

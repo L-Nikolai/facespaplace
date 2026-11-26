@@ -16,10 +16,10 @@ useSchemaOrg()
         </NuxtLink>
 
         <nav class="site-header__nav" aria-label="Основная навигация">
-          <a href="#uslugi">Услуги</a>
-          <a href="#master">Обо мне</a>
-          <a href="#otzyvy">Отзывы</a>
-          <a href="#kontakty">Контакты</a>
+          <NuxtLink to="/#uslugi">Услуги</NuxtLink>
+          <NuxtLink to="/#master">Обо мне</NuxtLink>
+          <NuxtLink to="/#otzyvy">Отзывы</NuxtLink>
+          <NuxtLink to="/#kontakty">Контакты</NuxtLink>
         </nav>
 
         <div class="site-header__actions">
