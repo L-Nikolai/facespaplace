@@ -1,6 +1,12 @@
 // FaceSpaPlace — Nuxt 4 SSG (CONTEXT.md §6): статика в nginx, SSR не используется.
 // TODO(заказчик): подтвердить домен (вопрос №5, CONTEXT §11) — плейсхолдер facespaplace.ru.
-const siteUrl = 'https://facespaplace.ru'
+// Демо на GitHub Pages собирается с env (см. .github/workflows/deploy.yml):
+//   NUXT_PUBLIC_SITE_URL=https://<owner>.github.io/<repo>/
+//   NUXT_APP_BASE_URL=/<repo>/
+// site.url — ТОЛЬКО origin (без пути): модули sitemap/robots сами добавляют baseURL.
+const siteUrl = (process.env.NUXT_PUBLIC_SITE_URL ?? 'https://facespaplace.ru').replace(/\/+$/, '')
+const baseURL = process.env.NUXT_APP_BASE_URL ?? '/'
+const sitemapUrl = `${siteUrl}${baseURL}sitemap.xml`
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-11-01',
@@ -11,8 +17,16 @@ export default defineNuxtConfig({
     name: 'FaceSpaPlace',
   },
 
-  // <UButton> вместо <UiUButton> — плоская регистрация (CONTEXT §7: components/ui)
-  components: [{ path: '~/components', pathPrefix: false }],
+  robots: {
+    // При baseURL ≠ '/' модуль robots отказывается генерировать robots.txt —
+    // для демо на GitHub Pages отключаем (для краулеров демо некритично).
+    ...(baseURL === '/' ? { sitemap: [sitemapUrl] } : { robotsTxt: false as const }),
+  },
+
+  sitemap: {
+    // С baseURL корень пререндерится дважды ('/' и '/<baseURL>/') — исключаем вариант с префиксом
+    exclude: baseURL === '/' ? [] : [baseURL.replace(/\/$/, ''), baseURL],
+  },
 
   nitro: {
     prerender: {
@@ -21,7 +35,11 @@ export default defineNuxtConfig({
     },
   },
 
+  // <UButton> вместо <UiUButton> — плоская регистрация (CONTEXT §7: components/ui)
+  components: [{ path: '~/components', pathPrefix: false }],
+
   app: {
+    baseURL,
     head: {
       htmlAttrs: { lang: 'ru' },
       meta: [

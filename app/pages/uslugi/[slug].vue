@@ -16,7 +16,9 @@ const related = services
   .filter((item) => item.category === service.category && item.slug !== service.slug)
   .slice(0, 3)
 
-const pageUrl = `https://facespaplace.ru/uslugi/${service.slug}`
+const site = useSiteConfig()
+const basePath = useRuntimeConfig().app.baseURL
+const pageUrl = `${site.url}${basePath}uslugi/${service.slug}`
 
 useSeoMeta({
   title: service.seoTitle,
@@ -56,8 +58,8 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Главная', item: 'https://facespaplace.ru/' },
-      { '@type': 'ListItem', position: 2, name: 'Услуги', item: 'https://facespaplace.ru/uslugi' },
+      { '@type': 'ListItem', position: 1, name: 'Главная', item: `${site.url}${basePath}` },
+      { '@type': 'ListItem', position: 2, name: 'Услуги', item: `${site.url}${basePath}uslugi` },
       { '@type': 'ListItem', position: 3, name: service.name, item: pageUrl },
     ],
   },

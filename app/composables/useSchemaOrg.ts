@@ -7,13 +7,15 @@ import { services } from '~/constants/services'
  */
 export function useSchemaOrg() {
   const business = businessInfo
+  const site = useSiteConfig()
+  const basePath = useRuntimeConfig().app.baseURL
 
   const clinic = {
     '@context': 'https://schema.org',
     '@type': 'MedicalClinic',
     name: business.name,
     description: business.tagline,
-    url: 'https://facespaplace.ru', // TODO: синхронизировать с site.url после подтверждения домена
+    url: `${site.url}${basePath}`,
     telephone: business.phone.tel,
     priceRange: '500–3900 ₽',
     address: {
