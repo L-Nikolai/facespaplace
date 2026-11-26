@@ -64,7 +64,6 @@ function selectCategory(id: string | null) {
           <div class="service-card__top">
             <h3 class="service-card__name">{{ service.name }}</h3>
             <UBadge v-if="service.durationMin" tone="accent">
-              <UIcon name="clock" :size="12" />
               {{ formatDuration(service.durationMin) }}
             </UBadge>
           </div>

@@ -10,7 +10,10 @@ const { whatsappLink } = useBooking()
 <template>
   <section id="top" class="hero">
     <div class="container hero__inner">
-      <p class="hero__kicker">Кабинет косметологии · м. {{ business.address.metro }}</p>
+      <p class="hero__kicker">
+        <span class="hero__kicker-line">Кабинет косметологии</span>
+        <span class="hero__kicker-line">м. {{ business.address.metro }}</span>
+      </p>
 
       <h1 class="hero__title">Ваш личный косметолог у&nbsp;дома</h1>
 
@@ -80,11 +83,18 @@ const { whatsappLink } = useBooking()
   }
 
   &__kicker {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
     color: var(--c-accent-dark);
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    font-size: var(--fs-small);
+    font-size: 0.95rem;
+  }
+
+  &__kicker-line + &__kicker-line::before {
+    content: none;
   }
 
   &__title {
@@ -176,6 +186,17 @@ const { whatsappLink } = useBooking()
 @media (min-width: 560px) {
   .hero__inner {
     padding-block: var(--space-7) var(--space-6);
+  }
+
+  .hero__kicker {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .hero__kicker-line + .hero__kicker-line::before {
+    content: '·';
+    margin-right: 0.5rem;
   }
 
   .hero__actions {

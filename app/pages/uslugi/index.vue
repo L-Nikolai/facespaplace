@@ -41,7 +41,6 @@ useSeoMeta({
               <div class="uslugi-card__top">
                 <span class="uslugi-card__name">{{ service.name }}</span>
                 <UBadge v-if="service.durationMin" tone="accent">
-                  <UIcon name="clock" :size="12" />
                   {{ formatDuration(service.durationMin) }}
                 </UBadge>
               </div>

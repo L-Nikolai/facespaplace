@@ -43,6 +43,21 @@ useSchemaOrg()
           </p>
         </div>
 
+        <nav aria-label="Разделы сайта">
+          <p class="site-footer__title">Разделы</p>
+          <ul class="site-footer__nav">
+            <li><NuxtLink to="/uslugi">Услуги и цены</NuxtLink></li>
+            <li><NuxtLink to="/o-mastere">Обо мне</NuxtLink></li>
+            <li><NuxtLink to="/otzyvy">Отзывы</NuxtLink></li>
+            <li><NuxtLink to="/kontakty">Контакты</NuxtLink></li>
+            <li>
+              <NuxtLink to="/politika-konfidencialnosti">
+                Политика конфиденциальности
+              </NuxtLink>
+            </li>
+          </ul>
+        </nav>
+
         <div>
           <p class="site-footer__title">Контакты</p>
           <p>{{ business.phone.display }}</p>
@@ -170,9 +185,27 @@ useSchemaOrg()
 
   &__grid {
     display: grid;
-    grid-template-columns: 1.2fr 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: var(--space-5);
     padding-block: var(--space-6);
+  }
+
+  &__nav {
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: var(--space-2);
+
+    a {
+      color: var(--c-accent-light);
+      text-decoration: none;
+
+      &:hover {
+        color: #fff;
+        text-decoration: underline;
+      }
+    }
   }
 
   &__logo {
@@ -213,12 +246,19 @@ useSchemaOrg()
     border-top: 1px solid rgb(255 255 255 / 12%);
   }
 
-  @media (max-width: 768px) {
+  @media (width >= 680px) {
     &__grid {
-      grid-template-columns: 1fr;
-      gap: var(--space-4);
+      grid-template-columns: 1fr 1fr;
     }
+  }
 
+  @media (width >= 1080px) {
+    &__grid {
+      grid-template-columns: 1.2fr 0.9fr 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
     &__bottom {
       flex-direction: column;
     }
