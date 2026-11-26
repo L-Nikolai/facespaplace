@@ -1,0 +1,100 @@
+// Базовые стили: reset + типографика + доступность (CONTEXT §5).
+// Токены подключаются отдельным слоем (tokens/_tokens.scss).
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+p,
+h1,
+h2,
+h3,
+h4 {
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+
+a {
+  color: var(--c-accent-dark);
+  text-decoration-color: rgb(79 179 169 / 40%);
+  text-underline-offset: 3px;
+  transition: color var(--dur-fast) var(--ease-out);
+
+  &:hover {
+    color: var(--c-accent-deep);
+  }
+}
+
+::selection {
+  background: rgb(79 179 169 / 25%);
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-accent-dark);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+// Утилита-контейнер (общая для секций)
+.container {
+  width: min(100% - 2 * var(--space-3), var(--container));
+  margin-inline: auto;
+}
+
+// Мягкие анимации с уважением к reduced motion (CONTEXT §5)
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

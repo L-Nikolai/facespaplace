@@ -1,0 +1,17 @@
+{
+  "name": "FaceSpaPlace — кабинет косметологии",
+  "short_name": "FaceSpaPlace",
+  "start_url": "/",
+  "display": "standalone",
+  "lang": "ru",
+  "background_color": "#FBFAF7",
+  "theme_color": "#4FB3A9",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

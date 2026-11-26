@@ -1,0 +1,8 @@
+# FaceSpaPlace — коробка: docker compose up -d → сайт на http://localhost:8080
+services:
+  web:
+    build: .
+    image: facespaplace-web:latest
+    restart: unless-stopped
+    ports:
+      - '8080:8080'
