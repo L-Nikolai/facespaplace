@@ -26,27 +26,92 @@ const slots = computed(() =>
   date.value ? getTimeSlots(date.value, selectedService.value?.durationMin ?? null) : [],
 )
 
-function localIso(offsetDays = 0): string {
-  const d = new Date()
-  d.setDate(d.getDate() + offsetDays)
-  const pad = (value: number) => String(value).padStart(2, '0')
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+const WEEKDAYS_SHORT: string[] = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб']
+const MONTHS_SHORT: string[] = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек']
+const STEP_NAMES: string[] = ['Выбор услуги', 'Дата и время', 'Контакты']
+
+interface BookingDay {
+  iso: string
+  label: string
+  dayNumber: number
+  month: string
 }
 
-const todayIso = localIso()
-const maxIso = localIso(60)
-
-const stepValid = computed(() => {
-  if (step.value === 1) return !!selectedSlug.value
-  if (step.value === 2) return !!(date.value && time.value)
-  return true
+/** Лента на 14 дней вперёд — выбор дня без системного календаря. */
+const days = computed<BookingDay[]>(() => {
+  const list: BookingDay[] = []
+  const now = new Date()
+  const pad = (value: number) => String(value).padStart(2, '0')
+  for (let i = 0; i < 14; i++) {
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i)
+    list.push({
+      iso: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`,
+      label: i === 0 ? 'Сегодня' : i === 1 ? 'Завтра' : (WEEKDAYS_SHORT[d.getDay()] ?? ''),
+      dayNumber: d.getDate(),
+      month: MONTHS_SHORT[d.getMonth()] ?? '',
+    })
+  }
+  return list
 })
 
-const submitValid = computed(
+const stepName = computed(() => STEP_NAMES[step.value - 1] ?? '')
+
+const dateError = ref('')
+const timeError = ref('')
+const submitAttempted = ref(false)
+const phoneBlurred = ref(false)
+
+const phoneDigits = computed(() => phone.value.replace(/\D/g, ''))
+
+/** RU-телефон: 11 цифр с 7/8 или 10 цифр без кода страны. */
+function isPhoneValid(): boolean {
+  const digits = phoneDigits.value
+  if (digits.length === 11 && (digits.startsWith('7') || digits.startsWith('8'))) return true
+  return digits.length === 10
+}
+
+const nameInvalid = computed(() => name.value.trim().length < 2)
+const phoneInvalid = computed(() => !isPhoneValid())
+const consentInvalid = computed(() => !consent.value)
+
+const showNameError = computed(() => submitAttempted.value && nameInvalid.value)
+const showPhoneError = computed(
   () =>
-    name.value.trim().length >= 2 &&
-    phone.value.replace(/\D/g, '').length >= 10 &&
-    consent.value,
+    (phoneBlurred.value || submitAttempted.value) &&
+    phoneDigits.value.length > 0 &&
+    phoneInvalid.value,
+)
+const showPhoneEmptyError = computed(
+  () => submitAttempted.value && phoneDigits.value.length === 0,
+)
+const showConsentError = computed(() => submitAttempted.value && consentInvalid.value)
+
+function pickDay(iso: string) {
+  date.value = iso
+  time.value = ''
+  dateError.value = ''
+  timeError.value = ''
+}
+
+/** Шаг 2 валидируем по клику «Далее» — с понятными сообщениями об ошибках. */
+function goNext() {
+  if (step.value === 2) {
+    if (!date.value) {
+      dateError.value = 'Выберите день визита'
+      return
+    }
+    if (!time.value) {
+      timeError.value = 'Выберите время визита'
+      return
+    }
+  }
+  dateError.value = ''
+  timeError.value = ''
+  step.value++
+}
+
+const submitValid = computed(
+  () => !nameInvalid.value && !phoneInvalid.value && !consentInvalid.value,
 )
 
 function onKeydown(event: KeyboardEvent) {
@@ -63,6 +128,10 @@ watch(isOpen, (open) => {
       step.value = 1
     }
     sent.value = false
+    dateError.value = ''
+    timeError.value = ''
+    submitAttempted.value = false
+    phoneBlurred.value = false
     document.addEventListener('keydown', onKeydown)
     document.body.style.overflow = 'hidden'
   } else {
@@ -88,6 +157,7 @@ function downloadSelected() {
 }
 
 function submit(channel: 'whatsapp' | 'telegram') {
+  submitAttempted.value = true
   if (!submitValid.value || !selectedService.value) return
   const request = {
     serviceName: selectedService.value.name,
@@ -130,11 +200,22 @@ function submit(channel: 'whatsapp' | 'telegram') {
             </button>
           </header>
 
-          <ol v-if="!sent" class="booking-steps" aria-hidden="true">
-            <li :class="{ 'booking-steps-active': step >= 1 }">Услуга</li>
-            <li :class="{ 'booking-steps-active': step >= 2 }">Дата и время</li>
-            <li :class="{ 'booking-steps-active': step >= 3 }">Контакты</li>
-          </ol>
+          <div v-if="!sent" class="booking-progress">
+            <p class="booking-progress-label">
+              <span>Шаг {{ step }} из 3</span>
+              <span class="booking-progress-name">{{ stepName }}</span>
+            </p>
+            <div
+              class="booking-progress-bar"
+              role="progressbar"
+              :aria-valuenow="step"
+              aria-valuemin="1"
+              aria-valuemax="3"
+              aria-label="Прогресс записи"
+            >
+              <div class="booking-progress-fill" :style="{ width: `${(step / 3) * 100}%` }" />
+            </div>
+          </div>
 
           <div v-if="!sent" class="booking-body">
             <fieldset v-if="step === 1" class="booking-step">
@@ -160,12 +241,26 @@ function submit(channel: 'whatsapp' | 'telegram') {
             </fieldset>
 
             <div v-else-if="step === 2" class="booking-step">
-              <label class="booking-field">
-                <span class="booking-field-label">Дата визита</span>
-                <input v-model="date" type="date" :min="todayIso" :max="maxIso" >
-              </label>
+              <p class="booking-field-label">День визита</p>
+              <p v-if="dateError" class="booking-error">{{ dateError }}</p>
+              <div class="booking-days" role="group" aria-label="Выбор дня визита">
+                <button
+                  v-for="day in days"
+                  :key="day.iso"
+                  type="button"
+                  class="booking-day"
+                  :class="{ 'booking-day-active': date === day.iso }"
+                  :aria-pressed="date === day.iso"
+                  @click="pickDay(day.iso)"
+                >
+                  <span class="booking-day-weekday">{{ day.label }}</span>
+                  <span class="booking-day-number">{{ day.dayNumber }}</span>
+                  <span class="booking-day-month">{{ day.month }}</span>
+                </button>
+              </div>
 
               <p class="booking-field-label">Время</p>
+              <p v-if="timeError" class="booking-error">{{ timeError }}</p>
               <div v-if="date && slots.length" class="booking-slots">
                 <button
                   v-for="slot in slots"
@@ -173,15 +268,15 @@ function submit(channel: 'whatsapp' | 'telegram') {
                   type="button"
                   class="booking-slot"
                   :class="{ 'booking-slot-active': time === slot }"
-                  @click="time = slot; trackEvent('booking_datetime')"
+                  @click="time = slot; timeError = ''"
                 >
                   {{ slot }}
                 </button>
               </div>
               <p v-else-if="date" class="booking-hint">
-                На эту дату свободных стартов нет — выберите другую дату.
+                На этот день свободных стартов нет — выберите другой.
               </p>
-              <p v-else class="booking-hint">Выберите дату — покажем свободное время.</p>
+              <p v-else class="booking-hint">Выберите день — покажем свободное время.</p>
 
               <p class="booking-note">
                 Слот не резервируется автоматически: мастер подтвердит время.
@@ -196,7 +291,9 @@ function submit(channel: 'whatsapp' | 'telegram') {
                   type="text"
                   autocomplete="name"
                   placeholder="Как к вам обращаться?"
+                  :class="{ 'booking-input-invalid': showNameError }"
                 >
+                <p v-if="showNameError" class="booking-error">Укажите имя — как к вам обращаться</p>
               </label>
               <label class="booking-field">
                 <span class="booking-field-label">Телефон</span>
@@ -206,7 +303,13 @@ function submit(channel: 'whatsapp' | 'telegram') {
                   autocomplete="tel"
                   inputmode="tel"
                   placeholder="+7 (___) ___-__-__"
+                  :class="{ 'booking-input-invalid': showPhoneError || showPhoneEmptyError }"
+                  @blur="phoneBlurred = true"
                 >
+                <p v-if="showPhoneEmptyError" class="booking-error">Введите номер телефона</p>
+                <p v-else-if="showPhoneError" class="booking-error">
+                  Номер указан не полностью — нужно 10–11 цифр
+                </p>
               </label>
               <label class="booking-field">
                 <span class="booking-field-label">Комментарий — необязательно</span>
@@ -229,6 +332,9 @@ function submit(channel: 'whatsapp' | 'telegram') {
                   </NuxtLink>
                 </span>
               </label>
+              <p v-if="showConsentError" class="booking-error">
+                Подтвердите согласие на обработку данных
+              </p>
             </div>
           </div>
 
@@ -248,17 +354,18 @@ function submit(channel: 'whatsapp' | 'telegram') {
           <footer v-if="!sent" class="booking-footer">
             <div class="booking-footer-nav">
               <UButton v-if="step > 1" variant="ghost" @click="step--">Назад</UButton>
-              <UButton v-if="step < 3" :disabled="!stepValid" @click="step++">Далее</UButton>
+              <UButton v-if="step < 3" :disabled="step === 1 && !selectedSlug" @click="goNext">
+                Далее
+              </UButton>
             </div>
             <template v-if="step === 3">
-              <UButton :disabled="!submitValid" @click="submit('whatsapp')">
+              <UButton @click="submit('whatsapp')">
                 <UIcon name="whatsapp" :size="16" />
                 Отправить в WhatsApp
               </UButton>
               <UButton
                 v-if="telegramLink"
                 variant="outline"
-                :disabled="!submitValid"
                 @click="submit('telegram')"
               >
                 <UIcon name="telegram" :size="16" />
@@ -329,30 +436,102 @@ function submit(channel: 'whatsapp' | 'telegram') {
   cursor: pointer;
 }
 
-.booking-steps {
-  display: flex;
-  gap: var(--space-2);
-  margin: var(--space-3) var(--space-4) 0;
-  padding: 0;
-  list-style: none;
+.booking-progress {
+  padding: var(--space-3) var(--space-4) 0;
 }
 
-.booking-steps li {
-  flex: 1;
-  padding: 0.35rem 0.5rem;
-  border-radius: 999px;
-  background: var(--c-surface);
-  border: 1px solid var(--c-border);
+.booking-progress-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--space-1);
   color: var(--c-text-muted);
   font-size: var(--fs-small);
-  text-align: center;
 }
 
-.booking-steps-active {
-  background: var(--c-accent-light);
-  border-color: var(--c-accent);
+.booking-progress-name {
   color: var(--c-accent-deep);
   font-weight: 600;
+}
+
+.booking-progress-bar {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--c-border);
+  overflow: hidden;
+}
+
+.booking-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--c-accent-dark);
+  transition: width var(--dur-base) var(--ease-out);
+}
+
+.booking-days {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding-bottom: var(--space-2);
+  scrollbar-width: none;
+}
+
+.booking-days::-webkit-scrollbar {
+  display: none;
+}
+
+.booking-day {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 68px;
+  min-height: 68px;
+  padding: var(--space-2);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-m);
+  background: var(--c-surface);
+  color: var(--c-text);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.booking-day-active {
+  background: var(--c-accent-dark);
+  border-color: var(--c-accent-dark);
+  color: #fff;
+}
+
+.booking-day-weekday,
+.booking-day-month {
+  font-size: var(--fs-small);
+  color: var(--c-text-muted);
+}
+
+.booking-day-active .booking-day-weekday,
+.booking-day-active .booking-day-month {
+  color: rgb(255 255 255 / 75%);
+}
+
+.booking-day-number {
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.booking-error {
+  color: var(--c-error);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+.booking-field input.booking-input-invalid {
+  border-color: var(--c-error);
 }
 
 .booking-body {
