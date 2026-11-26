@@ -391,7 +391,13 @@ Telegram» дублировать в шапке, футере и sticky-пане
 
 ---
 
-## 12. Источники
+## 12. Ссылки и материалы
+
+**Демо (GitHub Pages, 2026-11-26):** https://l-nikolai.github.io/facespaplace/ —
+репозиторий https://github.com/L-Nikolai/facespaplace, автодеплой из main
+(.github/workflows/deploy.yml). Прод-конфиг: домен facespaplace.ru (env без NUXT_*_URL).
+
+
 
 **Данные бизнеса:** Яндекс.Карты — https://yandex.ru/maps/org/facespaplace/155658698739/
 
