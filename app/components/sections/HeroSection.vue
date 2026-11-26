@@ -5,6 +5,7 @@ import { serviceCategories } from '~/constants/services'
 
 const business = useBusinessInfo()
 const { whatsappLink } = useBooking()
+const { openBooking } = useBookingModal()
 </script>
 
 <template>
@@ -34,9 +35,9 @@ const { whatsappLink } = useBooking()
       </div>
 
       <div class="hero__actions">
-        <UButton size="lg" :href="`tel:${business.phone.tel}`">
+        <UButton size="lg" @click="openBooking()">
           <UIcon name="phone" :size="18" />
-          Записаться по телефону
+          Записаться на приём
         </UButton>
         <UButton
           v-if="whatsappLink"

@@ -2,6 +2,7 @@
 // Общий каркас: шапка + футер. Данные — только из constants/business.ts (NAP-консистентность, §9).
 const business = useBusinessInfo()
 const { whatsappLink, telegramLink } = useBooking()
+const { openBooking } = useBookingModal()
 
 // Микроразметка организации на всех страницах (CONTEXT §9, JSON-LD MedicalClinic)
 useSchemaOrg()
@@ -26,7 +27,7 @@ useSchemaOrg()
           <a class="site-header__phone" :href="`tel:${business.phone.tel}`">
             {{ business.phone.display }}
           </a>
-          <UButton :href="`tel:${business.phone.tel}`">Записаться</UButton>
+          <UButton @click="openBooking()">Записаться</UButton>
         </div>
       </div>
     </header>
@@ -88,6 +89,8 @@ useSchemaOrg()
     </footer>
 
     <BookingBar />
+
+    <BookingDialog />
   </div>
 </template>
 

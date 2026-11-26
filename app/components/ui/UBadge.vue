@@ -2,10 +2,10 @@
 // Бейдж-пилюля: рейтинг, награда, чипы категорий.
 const props = withDefaults(
   defineProps<{
-    tone?: 'accent' | 'gold'
+    tone?: "accent" | "gold";
   }>(),
-  { tone: 'accent' },
-)
+  { tone: "accent" },
+);
 </script>
 
 <template>
@@ -24,6 +24,8 @@ const props = withDefaults(
   font-size: var(--fs-small);
   font-weight: 600;
   line-height: 1.4;
+  justify-content: center;
+  min-width: 4.8rem;
 
   &--accent {
     background: var(--c-accent-light);

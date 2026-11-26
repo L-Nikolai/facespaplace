@@ -9,8 +9,8 @@ const props = defineProps<{
   related: Service[]
 }>()
 
-const business = useBusinessInfo()
 const { buildWhatsappLink } = useBooking()
+const { openBooking } = useBookingModal()
 
 const category = computed(() =>
   serviceCategories.find((category) => category.id === props.service.category),
@@ -79,9 +79,8 @@ const breadcrumbs = computed(() => [
         </p>
 
         <div class="service-page-actions">
-          <UButton size="lg" :href="`tel:${business.phone.tel}`">
-            <UIcon name="phone" :size="18" />
-            Записаться по телефону
+          <UButton size="lg" @click="openBooking(props.service.slug)">
+            Записаться на приём
           </UButton>
           <UButton
             variant="outline"

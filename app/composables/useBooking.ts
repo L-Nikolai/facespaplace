@@ -13,7 +13,10 @@ export interface BookingRequest {
   /** HH:mm */
   time?: string
   name?: string
+  phone?: string
   comment?: string
+  /** Длительность процедуры в минутах — для .ics и генерации слотов */
+  durationMin?: number
 }
 
 function buildMessage(request: BookingRequest): string {
@@ -24,8 +27,9 @@ function buildMessage(request: BookingRequest): string {
     parts.push(formatDateRu(request.date))
   }
   if (request.name) parts.push(`, ${request.name}`)
+  if (request.phone) parts.push(`Тел: ${request.phone}`)
   if (request.comment) parts.push(`. ${request.comment}`)
-  return parts.join(' ')
+  return parts.join(' ').replace(/ ,/g, ',')
 }
 
 export function useBooking() {
@@ -51,6 +55,22 @@ export function useBooking() {
     return `${business.links.whatsapp}?text=${encodeURIComponent(buildMessage(request))}`
   }
 
+  /**
+   * Стартовые слоты по графику: каждый час от открытия,
+   * с учётом длительности процедуры (start + duration ≤ закрытие) и не в прошлом.
+   */
+  function getTimeSlots(dateIso: string, durationMin: number | null = null): string[] {
+    const slots: string[] = []
+    const opens = Number.parseInt(business.hours.opens)
+    const closes = Number.parseInt(business.hours.closes)
+    const durationHours = Math.max(1, Math.ceil((durationMin ?? 60) / 60))
+    for (let hour = opens; hour + durationHours <= closes; hour++) {
+      const time = `${String(hour).padStart(2, '0')}:00`
+      if (isSlotBookable(dateIso, time)) slots.push(time)
+    }
+    return slots
+  }
+
   /** Ссылки без конкретной заявки — для кнопок в шапке/футере/hero. */
   const whatsappLink = buildWhatsappLink({ serviceName: 'процедуру' })
   const telegramLink = buildTelegramLink({ serviceName: 'процедуру' })
@@ -64,6 +84,7 @@ export function useBooking() {
     const [year = 0, month = 0, day = 0] = (request.date ?? '').split('-').map(Number)
     const [hours = 10, minutes = 0] = (request.time ?? '10:00').split(':').map(Number)
     const dayPart = `${year}${pad(month)}${pad(day)}`
+    const durationHours = Math.max(1, Math.ceil((request.durationMin ?? 60) / 60))
     const lines = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
@@ -71,7 +92,7 @@ export function useBooking() {
       'BEGIN:VEVENT',
       `UID:${Date.now()}@facespaplace.ru`,
       `DTSTART:${dayPart}T${pad(hours)}${pad(minutes)}00`,
-      `DTEND:${dayPart}T${pad(hours + 1)}${pad(minutes)}00`,
+      `DTEND:${dayPart}T${pad(hours + durationHours)}${pad(minutes)}00`,
       `SUMMARY:FaceSpaPlace: ${request.serviceName}`,
       `LOCATION:${business.address.city}\\, ${business.address.street}`,
       `DESCRIPTION:Мастер ${business.masterName}. Тел. ${business.phone.display}\\nПосле процедуры мастер на связи.`,
@@ -96,6 +117,7 @@ export function useBooking() {
     isSlotBookable,
     buildTelegramLink,
     buildWhatsappLink,
+    getTimeSlots,
     whatsappLink,
     telegramLink,
     buildIcs,

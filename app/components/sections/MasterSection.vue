@@ -3,6 +3,7 @@
 // Портрет и дипломы — плейсхолдер до материалов от заказчика (CONTEXT §11.1).
 const business = useBusinessInfo()
 const { whatsappLink } = useBooking()
+const { openBooking } = useBookingModal()
 
 const advantages = [
   'Стерильность и одноразовые расходные материалы',
@@ -44,7 +45,7 @@ const advantages = [
         </ul>
 
         <div class="master__actions">
-          <UButton :href="`tel:${business.phone.tel}`">
+          <UButton @click="openBooking()">
             <UIcon name="phone" :size="16" />
             Записаться к {{ business.masterName }}
           </UButton>

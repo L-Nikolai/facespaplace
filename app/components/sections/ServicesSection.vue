@@ -4,7 +4,7 @@
 import { services, serviceCategories } from '~/constants/services'
 
 const business = useBusinessInfo()
-const { buildWhatsappLink } = useBooking()
+const { openBooking } = useBookingModal()
 
 const activeCategory = ref<string | null>(null)
 
@@ -81,11 +81,8 @@ function selectCategory(id: string | null) {
             <UButton
               class="service-card__cta"
               variant="outline"
-              :href="buildWhatsappLink({ serviceName: service.name })"
-              target="_blank"
-              rel="noopener"
+              @click="openBooking(service.slug)"
             >
-              <UIcon name="whatsapp" :size="16" />
               Записаться
             </UButton>
             <NuxtLink :to="`/uslugi/${service.slug}`" class="service-card__more">

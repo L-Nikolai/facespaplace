@@ -345,6 +345,10 @@ Telegram» дублировать в шапке, футере и sticky-пане
 
 ## 10. План реализации
 
+> **Статус (2026-11-26):** Фазы 0–2 выполнены; Фаза 3 (запись, вариант A) — выполнена:
+> BookingDialog (услуга → дата/время с учётом длительности → контакты), deep links
+> WhatsApp/Telegram, .ics, согласие ПД, цели dataLayer. Остались Фазы 4–5.
+
 **Фаза 0 — каркас (1–2 дня)**
 - Nuxt 4 + TS + SCSS-токены (§5), eslint/stylelint, CI (lint + build).
 - Dockerfile (multi-stage) + nginx.conf + docker-compose + README.
