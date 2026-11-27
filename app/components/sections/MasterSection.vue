@@ -56,7 +56,7 @@ const advantages = [
             target="_blank"
             rel="noopener"
           >
-            Или написать в WhatsApp
+            Или написать в WhatsApp*
           </UButton>
         </div>
       </div>

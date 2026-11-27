@@ -172,7 +172,7 @@ function submit(channel: 'whatsapp' | 'telegram') {
     channel === 'telegram' ? buildTelegramLink(request) : buildWhatsappLink(request)
   if (!link) return
   window.open(link, '_blank', 'noopener')
-  sentChannel.value = channel === 'telegram' ? 'Telegram' : 'WhatsApp'
+  sentChannel.value = channel === 'telegram' ? 'Telegram' : 'WhatsApp*'
   trackEvent(channel === 'telegram' ? 'booking_submit_telegram' : 'booking_submit_whatsapp')
   sent.value = true
 }
@@ -361,7 +361,7 @@ function submit(channel: 'whatsapp' | 'telegram') {
             <template v-if="step === 3">
               <UButton @click="submit('whatsapp')">
                 <UIcon name="whatsapp" :size="16" />
-                Отправить в WhatsApp
+                Отправить в WhatsApp*
               </UButton>
               <UButton
                 v-if="telegramLink"

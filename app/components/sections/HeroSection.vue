@@ -48,7 +48,7 @@ const { openBooking } = useBookingModal()
           rel="noopener"
         >
           <UIcon name="whatsapp" :size="18" />
-          Написать в WhatsApp
+          Написать в WhatsApp*
         </UButton>
       </div>
 

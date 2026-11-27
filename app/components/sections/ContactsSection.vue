@@ -54,7 +54,7 @@ const mapSrc = 'https://yandex.ru/map-widget/v1/?ll=37.763764%2C55.630980&z=17'
             rel="noopener"
           >
             <UIcon name="whatsapp" :size="16" />
-            WhatsApp
+            WhatsApp*
           </UButton>
           <UButton variant="ghost" :href="business.links.yandexMaps" target="_blank" rel="noopener">
             Яндекс.Карты

@@ -36,7 +36,7 @@ onBeforeUnmount(() => {
         rel="noopener"
       >
         <UIcon name="whatsapp" :size="18" />
-        WhatsApp
+        WhatsApp*
       </UButton>
     </div>
   </Transition>

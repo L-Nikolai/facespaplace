@@ -64,7 +64,7 @@ useSchemaOrg()
           <p>{{ business.phone.display }}</p>
           <p class="site-footer__muted">{{ business.hours.text }}</p>
           <div class="site-footer__messengers">
-            <a :href="whatsappLink" target="_blank" rel="noopener">WhatsApp</a>
+            <a :href="whatsappLink" target="_blank" rel="noopener">WhatsApp*</a>
             <a v-if="telegramLink" :href="telegramLink" target="_blank" rel="noopener">Telegram</a>
             <a :href="business.links.yandexMaps" target="_blank" rel="noopener">Яндекс.Карты</a>
           </div>
@@ -84,6 +84,10 @@ useSchemaOrg()
         <p>© {{ new Date().getFullYear() }} FaceSpaPlace</p>
         <p class="site-footer__muted">
           Имеются противопоказания — необходима консультация специалиста
+        </p>
+        <p class="site-footer__meta">
+          WhatsApp* принадлежит компании Meta Platforms Inc., признанной экстремистской
+          организацией, деятельность которой запрещена на территории Российской Федерации.
         </p>
       </div>
     </footer>
@@ -229,6 +233,13 @@ useSchemaOrg()
 
   &__muted {
     color: rgb(255 255 255 / 60%);
+  }
+
+  &__meta {
+    color: rgb(255 255 255 / 45%);
+    font-size: 0.75rem;
+    line-height: 1.6;
+    margin-top: var(--space-2);
   }
 
   &__messengers {
