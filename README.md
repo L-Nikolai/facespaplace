@@ -36,7 +36,7 @@ TLS терминируется на хостинге/прокси перед к�
 app/
 ├── assets/styles/     # SCSS: tokens → палитра/типографика, base → reset/утилиты
 ├── components/ui/     # примитивы дизайн-системы: UButton, UBadge
-├── composables/       # useBusinessInfo, useBooking (deep links + .ics), useSchemaOrg
+├── composables/       # useBusinessInfo, useContacts (чаты Telegram/MAX + tel), useSchemaOrg
 ├── constants/         # business.ts (NAP), services.ts (11 услуг), reviews.ts (8 отзывов)
 ├── layouts/default.vue
 ├── pages/             # / — остальные страницы в Фазах 1–2
@@ -53,8 +53,8 @@ Dockerfile, docker-compose.yml, .github/workflows/ci.yml
 ## TODO (CONTEXT §11 — вопросы заказчику)
 
 - [ ] Подтвердить домен (плейсхолдер `facespaplace.ru`) и хостинг с Docker
-- [ ] Ник Telegram (`business.links.telegramHandle`) и VK/соцсети для sameAs
+- [ ] VK/соцсети для sameAs (ник Telegram и чат MAX подключены, `business.links`)
 - [ ] Фото кабинета/мастера/до-после + длительности услуг без данных на Картах
-- [ ] Лицензия/реквизиты ИП для блока доверия (YMYL, CONTEXT §9)
+- [ ] Лицензия (уточнить) и ФИО+ИНН самозанятой для блока доверия и политики (YMYL, CONTEXT §9/§11)
 - [ ] DIKIDI/Яндекс Бронирование (вариант B записи, CONTEXT §8)
 - [ ] Яндекс.Метрика ID и Вебмастер после выбора домена

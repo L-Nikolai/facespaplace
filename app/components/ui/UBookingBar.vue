@@ -1,8 +1,7 @@
 <script setup lang="ts">
 // Sticky-CTA для мобильных (CONTEXT §3.4): появляется после hero, скрыт на десктопе.
-// Safe-area для iPhone, тач-цели ≥ 44px, мягкий slide-up.
-const business = useBusinessInfo()
-const { whatsappLink } = useBooking()
+// Запись — прямая ссылка в чат Telegram; звонок — tel: основного номера (CONTEXT §8).
+const { telLink, telegramChat, bookMessage, track } = useContacts()
 
 const visible = ref(false)
 
@@ -23,20 +22,24 @@ onBeforeUnmount(() => {
 <template>
   <Transition name="booking-bar">
     <div v-if="visible" class="booking-bar" role="navigation" aria-label="Быстрая запись">
-      <UButton class="booking-bar__button" :href="`tel:${business.phone.tel}`">
+      <UButton
+        class="booking-bar__button"
+        :href="telLink"
+        @click="track('click_call')"
+      >
         <UIcon name="phone" :size="18" />
         Позвонить
       </UButton>
       <UButton
-        v-if="whatsappLink"
         class="booking-bar__button"
         variant="outline"
-        :href="whatsappLink"
+        :href="telegramChat(bookMessage())"
         target="_blank"
         rel="noopener"
+        @click="track('click_book_telegram')"
       >
-        <UIcon name="whatsapp" :size="18" />
-        WhatsApp*
+        <UIcon name="telegram" :size="18" />
+        Записаться
       </UButton>
     </div>
   </Transition>

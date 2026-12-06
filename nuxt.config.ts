@@ -46,7 +46,7 @@ export default defineNuxtConfig({
         {
           name: 'description',
           content:
-            'Кабинет косметологии FaceSpaPlace у м. Алма-Атинская: чистка лица от 2 500 ₽, пилинг BioRePeel, хиромассаж. Рейтинг 5.0 на Яндекс.Картах — 99 оценок, «Хорошее место 2026». Запись в Telegram/WhatsApp.',
+            'Кабинет косметологии FaceSpaPlace у м. Алма-Атинская: чистка лица от 2 500 ₽, пилинг BioRePeel, хиромассаж. Рейтинг 5.0 на Яндекс.Картах — 99 оценок, «Хорошее место 2026». Запись в Telegram или MAX.',
         },
         { name: 'theme-color', content: '#4FB3A9' },
       ],

@@ -59,7 +59,7 @@ const jsonLd = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Главная', item: `${site.url}${basePath}` },
-      { '@type': 'ListItem', position: 2, name: 'Услуги', item: `${site.url}${basePath}uslugi` },
+      { '@type': 'ListItem', position: 2, name: 'Услуги и цены', item: `${site.url}${basePath}uslugi` },
       { '@type': 'ListItem', position: 3, name: service.name, item: pageUrl },
     ],
   },

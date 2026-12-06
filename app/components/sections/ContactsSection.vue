@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Контакты (CONTEXT §4): NAP, часы, карта по клику — фасад экономит ~1 МБ JS при загрузке.
 const business = useBusinessInfo()
-const { whatsappLink } = useBooking()
+const { telLink, maxPhone, telegramChat, bookMessage, maxChat, track } = useContacts()
 
 const mapLoaded = ref(false)
 const mapSrc = 'https://yandex.ru/map-widget/v1/?ll=37.763764%2C55.630980&z=17'
@@ -26,6 +26,17 @@ const mapSrc = 'https://yandex.ru/map-widget/v1/?ll=37.763764%2C55.630980&z=17'
             </div>
           </li>
           <li>
+            <UIcon name="phone" :size="18" />
+            <div>
+              <p>
+                <a :href="telLink">{{ business.phone.display }}</a> — звонки и Telegram
+              </p>
+              <p class="contacts__muted">
+                <a :href="`tel:${maxPhone.tel}`">{{ maxPhone.display }}</a> — чат MAX
+              </p>
+            </div>
+          </li>
+          <li>
             <UIcon name="clock" :size="18" />
             <div>
               <p>{{ business.hours.text }}</p>
@@ -42,19 +53,29 @@ const mapSrc = 'https://yandex.ru/map-widget/v1/?ll=37.763764%2C55.630980&z=17'
         </ul>
 
         <div class="contacts__actions">
-          <UButton :href="`tel:${business.phone.tel}`">
+          <UButton :href="telLink" @click="track('click_call')">
             <UIcon name="phone" :size="16" />
-            {{ business.phone.display }}
+            Позвонить
           </UButton>
           <UButton
-            v-if="whatsappLink"
             variant="outline"
-            :href="whatsappLink"
+            :href="telegramChat(bookMessage())"
             target="_blank"
             rel="noopener"
+            @click="track('click_book_telegram')"
           >
-            <UIcon name="whatsapp" :size="16" />
-            WhatsApp*
+            <UIcon name="telegram" :size="16" />
+            Telegram
+          </UButton>
+          <UButton
+            variant="outline"
+            :href="maxChat"
+            target="_blank"
+            rel="noopener"
+            @click="track('click_book_max')"
+          >
+            <UIcon name="max" :size="16" />
+            MAX
           </UButton>
           <UButton variant="ghost" :href="business.links.yandexMaps" target="_blank" rel="noopener">
             Яндекс.Карты

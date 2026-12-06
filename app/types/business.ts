@@ -7,10 +7,8 @@ export interface GeoPoint {
 export interface Phone {
   /** Как показывать на сайте */
   display: string
-  /** Для href tel: и wa.me */
+  /** Для href tel: */
   tel: string
-  /** Только цифры, без «+» — для wa.me */
-  raw: string
 }
 
 export interface Address {
@@ -41,16 +39,20 @@ export interface Rating {
 
 export interface Links {
   yandexMaps: string
-  whatsapp: string
-  /** Ник в Telegram без «@» — TODO(заказчик), вопрос №3 (CONTEXT §11) */
-  telegramHandle: string | null
+  /** Ник в Telegram без «@» (задача клиента, WEEEK 2026-12-06) */
+  telegramHandle: string
+  /** Ссылка-приглашение в чат MAX («Профиль → Пригласить друзей»); текст не предзаполняется */
+  maxChat: string
 }
 
 export interface BusinessInfo {
   name: string
   masterName: string
   tagline: string
+  /** Основной номер — NAP-совпадение с Яндекс.Картами, единственный телефон в JSON-LD */
   phone: Phone
+  /** Второй номер — привязан к чату MAX; в JSON-LD и справочниках не используется */
+  maxPhone: Phone
   address: Address
   hours: OpeningHours
   rating: Rating

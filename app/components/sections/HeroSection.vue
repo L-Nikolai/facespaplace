@@ -4,8 +4,7 @@
 import { serviceCategories } from '~/constants/services'
 
 const business = useBusinessInfo()
-const { whatsappLink } = useBooking()
-const { openBooking } = useBookingModal()
+const { telegramChat, bookMessage, maxChat, track } = useContacts()
 </script>
 
 <template>
@@ -35,20 +34,26 @@ const { openBooking } = useBookingModal()
       </div>
 
       <div class="hero__actions">
-        <UButton size="lg" @click="openBooking()">
-          <UIcon name="phone" :size="18" />
+        <UButton
+          size="lg"
+          :href="telegramChat(bookMessage())"
+          target="_blank"
+          rel="noopener"
+          @click="track('click_book_telegram')"
+        >
+          <UIcon name="telegram" :size="18" />
           Записаться на приём
         </UButton>
         <UButton
-          v-if="whatsappLink"
           variant="outline"
           size="lg"
-          :href="whatsappLink"
+          :href="maxChat"
           target="_blank"
           rel="noopener"
+          @click="track('click_book_max')"
         >
-          <UIcon name="whatsapp" :size="18" />
-          Написать в WhatsApp*
+          <UIcon name="max" :size="18" />
+          Написать в MAX
         </UButton>
       </div>
 

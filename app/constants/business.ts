@@ -4,6 +4,7 @@ import type { BusinessInfo } from '~/types/business'
  * ⭐ Единый источник NAP-данных (CONTEXT §2, §9).
  * Адрес/телефон/часы должны совпадать байт-в-байт с Яндекс.Бизнесом, 2ГИС, Zoon.
  * Менять синхронно с карточкой на Картах (прайс обновлён мастером 2026-10-07).
+ * maxPhone в NAP не участвует: второй номер — чат MAX (задача клиента, WEEEK 2026-12-06).
  */
 export const businessInfo: BusinessInfo = {
   name: 'FaceSpaPlace',
@@ -12,7 +13,10 @@ export const businessInfo: BusinessInfo = {
   phone: {
     display: '+7 (953) 964-66-77',
     tel: '+79539646677',
-    raw: '79539646677',
+  },
+  maxPhone: {
+    display: '+7 (985) 350-33-85',
+    tel: '+79853503385',
   },
   address: {
     city: 'Москва',
@@ -43,7 +47,8 @@ export const businessInfo: BusinessInfo = {
   ],
   links: {
     yandexMaps: 'https://yandex.ru/maps/org/facespaplace/155658698739/',
-    whatsapp: 'https://wa.me/79539646677',
-    telegramHandle: null,
+    telegramHandle: 'cosmetolog_sidorova',
+    maxChat:
+      'https://max.ru/u/f9LHodD0cOKO3sVg849vXTPODBsNyPutxW-vQGG4sfIDt48I0QctLQEFYDU',
   },
 }

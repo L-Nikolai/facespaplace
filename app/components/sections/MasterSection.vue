@@ -2,8 +2,7 @@
 // О мастере (CONTEXT §4): персональный бренд + YMYL-доверие.
 // Портрет и дипломы — плейсхолдер до материалов от заказчика (CONTEXT §11.1).
 const business = useBusinessInfo()
-const { whatsappLink } = useBooking()
-const { openBooking } = useBookingModal()
+const { telegramChat, bookMessage, maxChat, track } = useContacts()
 
 const advantages = [
   'Стерильность и одноразовые расходные материалы',
@@ -45,18 +44,23 @@ const advantages = [
         </ul>
 
         <div class="master__actions">
-          <UButton @click="openBooking()">
-            <UIcon name="phone" :size="16" />
+          <UButton
+            :href="telegramChat(bookMessage())"
+            target="_blank"
+            rel="noopener"
+            @click="track('click_book_telegram')"
+          >
+            <UIcon name="telegram" :size="16" />
             Записаться к {{ business.masterName }}
           </UButton>
           <UButton
-            v-if="whatsappLink"
             variant="ghost"
-            :href="whatsappLink"
+            :href="maxChat"
             target="_blank"
             rel="noopener"
+            @click="track('click_book_max')"
           >
-            Или написать в WhatsApp*
+            Или написать в MAX
           </UButton>
         </div>
       </div>

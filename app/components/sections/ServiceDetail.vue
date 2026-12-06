@@ -9,8 +9,7 @@ const props = defineProps<{
   related: Service[]
 }>()
 
-const { buildWhatsappLink } = useBooking()
-const { openBooking } = useBookingModal()
+const { telegramChat, bookMessage, maxChat, track } = useContacts()
 
 const category = computed(() =>
   serviceCategories.find((category) => category.id === props.service.category),
@@ -18,9 +17,11 @@ const category = computed(() =>
 
 const detail = computed(() => serviceDetails[props.service.category])
 
+const bookLink = computed(() => telegramChat(bookMessage(props.service.name)))
+
 const breadcrumbs = computed(() => [
   { name: 'Главная', to: '/' },
-  { name: 'Услуги', to: '/uslugi' },
+  { name: 'Услуги и цены', to: '/uslugi' },
   { name: props.service.name },
 ])
 </script>
@@ -79,18 +80,25 @@ const breadcrumbs = computed(() => [
         </p>
 
         <div class="service-page-actions">
-          <UButton size="lg" @click="openBooking(props.service.slug)">
+          <UButton
+            size="lg"
+            :href="bookLink"
+            target="_blank"
+            rel="noopener"
+            @click="track('click_book_telegram')"
+          >
             Записаться на приём
           </UButton>
           <UButton
             variant="outline"
             size="lg"
-            :href="buildWhatsappLink({ serviceName: props.service.name })"
+            :href="maxChat"
             target="_blank"
             rel="noopener"
+            @click="track('click_book_max')"
           >
-            <UIcon name="whatsapp" :size="18" />
-            Написать в WhatsApp
+            <UIcon name="max" :size="18" />
+            Записаться в MAX
           </UButton>
         </div>
 

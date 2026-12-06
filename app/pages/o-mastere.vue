@@ -2,7 +2,7 @@
 // О мастере (CONTEXT §4): персональный бренд + YMYL-доверие.
 // Дипломы/реквизиты — плейсхолдеры до материалов от заказчика (CONTEXT §11).
 const business = useBusinessInfo()
-const { whatsappLink } = useBooking()
+const { maxChat, track } = useContacts()
 
 useSeoMeta({
   title: 'Косметолог Любовь — кабинет FaceSpaPlace у м. Алма-Атинская',
@@ -65,18 +65,18 @@ const principles = [
             </UBadge>
           </div>
           <div class="master-head__actions">
-            <UButton :href="`tel:${business.phone.tel}`">
+            <UButton :href="`tel:${business.phone.tel}`" @click="track('click_call')">
               <UIcon name="phone" :size="16" />
               Записаться
             </UButton>
             <UButton
-              v-if="whatsappLink"
               variant="outline"
-              :href="whatsappLink"
+              :href="maxChat"
               target="_blank"
               rel="noopener"
+              @click="track('click_book_max')"
             >
-              Написать в WhatsApp
+              Написать в MAX
             </UButton>
           </div>
         </div>

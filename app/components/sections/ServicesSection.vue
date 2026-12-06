@@ -4,7 +4,7 @@
 import { services, serviceCategories } from '~/constants/services'
 
 const business = useBusinessInfo()
-const { openBooking } = useBookingModal()
+const { telegramChat, bookMessage, track } = useContacts()
 
 const activeCategory = ref<string | null>(null)
 
@@ -81,7 +81,10 @@ function selectCategory(id: string | null) {
             <UButton
               class="service-card__cta"
               variant="outline"
-              @click="openBooking(service.slug)"
+              :href="telegramChat(bookMessage(service.name))"
+              target="_blank"
+              rel="noopener"
+              @click="track('click_book_telegram')"
             >
               Записаться
             </UButton>

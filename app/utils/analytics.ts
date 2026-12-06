@@ -1,12 +1,9 @@
-// Цели аналитики (CONTEXT §9): сейчас события уходят в dataLayer,
+// Цели аналитики (CONTEXT §9): события уходят в dataLayer,
 // в Фазе 4 подключим Яндекс.Метрику (ym reachGoal) на этот же хук.
 export type AnalyticsGoal =
-  | 'booking_open'
-  | 'booking_service'
-  | 'booking_datetime'
-  | 'booking_submit_whatsapp'
-  | 'booking_submit_telegram'
-  | 'booking_ics_download'
+  | 'click_book_telegram'
+  | 'click_book_max'
+  | 'click_call'
 
 export function trackEvent(goal: AnalyticsGoal): void {
   if (import.meta.client) {
