@@ -2,6 +2,7 @@
 // Общий каркас: шапка + футер. Данные — только из constants/business.ts (NAP-консистентность, §9).
 const business = useBusinessInfo()
 const { telLink, telegramChat, bookMessage, maxChat, track } = useContacts()
+const { bookClick } = useContactSheet()
 
 // Микроразметка организации на всех страницах (CONTEXT §9, JSON-LD MedicalClinic)
 useSchemaOrg()
@@ -24,11 +25,19 @@ useSchemaOrg()
           <a class="site-header__phone" :href="telLink">
             {{ business.phone.display }}
           </a>
+          <a
+            class="site-header__phone-icon"
+            :href="telLink"
+            :aria-label="`Позвонить: ${business.phone.display}`"
+            @click="track('click_call')"
+          >
+            <UIcon name="phone" :size="20" />
+          </a>
           <UButton
             :href="telegramChat(bookMessage())"
             target="_blank"
             rel="noopener"
-            @click="track('click_book_telegram')"
+            @click="bookClick($event, 'click_book_telegram')"
           >
             Записаться
           </UButton>
@@ -106,6 +115,8 @@ useSchemaOrg()
     </footer>
 
     <UBookingBar />
+
+    <ContactSheet />
   </div>
 </template>
 
@@ -161,9 +172,26 @@ useSchemaOrg()
     }
   }
 
+  &__phone-icon {
+    display: none;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    color: var(--c-accent-dark);
+    transition: color var(--dur-fast) var(--ease-out);
+
+    &:hover {
+      color: var(--c-accent-deep);
+    }
+  }
+
   @media (max-width: 640px) {
     &__phone {
       display: none;
+    }
+
+    &__phone-icon {
+      display: grid;
     }
   }
 

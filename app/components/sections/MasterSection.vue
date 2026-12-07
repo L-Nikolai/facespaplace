@@ -3,6 +3,7 @@
 // Портрет и дипломы — плейсхолдер до материалов от заказчика (CONTEXT §11.1).
 const business = useBusinessInfo()
 const { telegramChat, bookMessage, maxChat, track } = useContacts()
+const { bookClick } = useContactSheet()
 
 const advantages = [
   'Стерильность и одноразовые расходные материалы',
@@ -48,7 +49,7 @@ const advantages = [
             :href="telegramChat(bookMessage())"
             target="_blank"
             rel="noopener"
-            @click="track('click_book_telegram')"
+            @click="bookClick($event, 'click_book_telegram')"
           >
             <UIcon name="telegram" :size="16" />
             Записаться к {{ business.masterName }}

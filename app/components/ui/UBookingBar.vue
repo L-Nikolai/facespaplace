@@ -2,6 +2,7 @@
 // Sticky-CTA для мобильных (CONTEXT §3.4): появляется после hero, скрыт на десктопе.
 // Запись — прямая ссылка в чат Telegram; звонок — tel: основного номера (CONTEXT §8).
 const { telLink, telegramChat, bookMessage, track } = useContacts()
+const { bookClick } = useContactSheet()
 
 const visible = ref(false)
 
@@ -36,7 +37,7 @@ onBeforeUnmount(() => {
         :href="telegramChat(bookMessage())"
         target="_blank"
         rel="noopener"
-        @click="track('click_book_telegram')"
+        @click="bookClick($event, 'click_book_telegram')"
       >
         <UIcon name="telegram" :size="18" />
         Записаться

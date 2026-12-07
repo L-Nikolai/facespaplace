@@ -4,6 +4,7 @@ export type AnalyticsGoal =
   | 'click_book_telegram'
   | 'click_book_max'
   | 'click_call'
+  | 'contact_sheet_open'
 
 export function trackEvent(goal: AnalyticsGoal): void {
   if (import.meta.client) {
