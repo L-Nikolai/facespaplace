@@ -4,9 +4,47 @@
 import { services, serviceCategories } from '~/constants/services'
 
 const business = useBusinessInfo()
-const { telegramChat, bookMessage, track } = useContacts()
+const { telegramChat, bookMessage } = useContacts()
+const { bookClick } = useContactSheet()
 
 const activeCategory = ref<string | null>(null)
+
+const chipsEl = ref<HTMLElement | null>(null)
+const chipsThumbEl = ref<HTMLElement | null>(null)
+/** Чипы не влезают в ширину экрана → показываем fade и полоску-индикатор */
+const chipsScrollable = ref(false)
+
+/**
+ * Индикатор скролла чипов (UX-задача клиента, 2026-12-07): тонкая полоска
+ * подсказывает, что категорий больше, чем видно, и двигается при прокрутке.
+ */
+function updateChipsIndicator() {
+  const chips = chipsEl.value
+  if (!chips) return
+  const overflow = chips.scrollWidth - chips.clientWidth
+  chipsScrollable.value = overflow > 8
+  if (!chipsScrollable.value) return
+  // Полоска появляется по v-if после этого тика — меряем в следующем кадре
+  nextTick(() => {
+    const thumb = chipsThumbEl.value
+    if (!thumb) return
+    const widthShare = Math.max((chips.clientWidth / chips.scrollWidth) * 100, 15)
+    const progress = overflow > 0 ? chips.scrollLeft / overflow : 0
+    thumb.style.width = `${widthShare}%`
+    thumb.style.marginLeft = `${progress * (100 - widthShare)}%`
+  })
+}
+
+onMounted(() => {
+  updateChipsIndicator()
+  chipsEl.value?.addEventListener('scroll', updateChipsIndicator, { passive: true })
+  window.addEventListener('resize', updateChipsIndicator, { passive: true })
+})
+
+onBeforeUnmount(() => {
+  chipsEl.value?.removeEventListener('scroll', updateChipsIndicator)
+  window.removeEventListener('resize', updateChipsIndicator)
+})
 
 const filteredServices = computed(() =>
   activeCategory.value
@@ -16,6 +54,12 @@ const filteredServices = computed(() =>
 
 function selectCategory(id: string | null) {
   activeCategory.value = id
+  // Подводим выбранный чип в видимую зону — понятно, что произошло
+  nextTick(() => {
+    chipsEl.value
+      ?.querySelector<HTMLButtonElement>('.services__chip--active')
+      ?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })
+  })
 }
 </script>
 
@@ -31,27 +75,36 @@ function selectCategory(id: string | null) {
         </p>
       </div>
 
-      <div v-reveal class="services__chips" role="group" aria-label="Фильтр по категориям">
-        <button
-          class="services__chip"
-          type="button"
-          :class="{ 'services__chip--active': activeCategory === null }"
-          :aria-pressed="activeCategory === null"
-          @click="selectCategory(null)"
-        >
-          Все
-        </button>
-        <button
-          v-for="category in serviceCategories"
-          :key="category.id"
-          class="services__chip"
-          type="button"
-          :class="{ 'services__chip--active': activeCategory === category.id }"
-          :aria-pressed="activeCategory === category.id"
-          @click="selectCategory(category.id)"
-        >
-          {{ category.name }}
-        </button>
+      <div
+        v-reveal
+        class="services__chips-wrap"
+        :class="{ 'services__chips-wrap--scrollable': chipsScrollable }"
+      >
+        <div ref="chipsEl" class="services__chips" role="group" aria-label="Фильтр по категориям">
+          <button
+            class="services__chip"
+            type="button"
+            :class="{ 'services__chip--active': activeCategory === null }"
+            :aria-pressed="activeCategory === null"
+            @click="selectCategory(null)"
+          >
+            Все
+          </button>
+          <button
+            v-for="category in serviceCategories"
+            :key="category.id"
+            class="services__chip"
+            type="button"
+            :class="{ 'services__chip--active': activeCategory === category.id }"
+            :aria-pressed="activeCategory === category.id"
+            @click="selectCategory(category.id)"
+          >
+            {{ category.name }}
+          </button>
+        </div>
+        <div v-if="chipsScrollable" class="services__chips-track" aria-hidden="true">
+          <span ref="chipsThumbEl" class="services__chips-thumb" />
+        </div>
       </div>
 
       <ul class="services__grid">
@@ -84,7 +137,7 @@ function selectCategory(id: string | null) {
               :href="telegramChat(bookMessage(service.name))"
               target="_blank"
               rel="noopener"
-              @click="track('click_book_telegram')"
+              @click="bookClick($event, 'click_book_telegram', service.name)"
             >
               Записаться
             </UButton>
@@ -110,12 +163,29 @@ function selectCategory(id: string | null) {
   background: var(--c-surface);
 }
 
+.services__chips-wrap {
+  position: relative;
+}
+
+// Правый fade — намёк, что категорий больше, чем видно
+.services__chips-wrap--scrollable::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 48px;
+  height: 44px;
+  pointer-events: none;
+  background: linear-gradient(to right, transparent, var(--c-surface));
+}
+
 .services__chips {
   display: flex;
   gap: var(--space-2);
   overflow-x: auto;
   padding-bottom: var(--space-2);
   scrollbar-width: none;
+  scroll-snap-type: x proximity;
 }
 
 .services__chips::-webkit-scrollbar {
@@ -134,10 +204,27 @@ function selectCategory(id: string | null) {
   font-weight: 600;
   font-size: var(--fs-small);
   cursor: pointer;
+  scroll-snap-align: start;
   transition:
     background-color var(--dur-fast) var(--ease-out),
     color var(--dur-fast) var(--ease-out),
     border-color var(--dur-fast) var(--ease-out);
+}
+
+.services__chips-track {
+  position: relative;
+  height: 3px;
+  margin-top: var(--space-1);
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--c-border);
+}
+
+.services__chips-thumb {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--c-accent);
 }
 
 .services__chip:hover {
