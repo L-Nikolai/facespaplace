@@ -1,7 +1,10 @@
 <script setup lang="ts">
-// Hero (задача клиента 2026-12-07, структура по заказчику): заголовок → текст от
-// первого лица → кабинет → оценки → «Записаться» (мобайл: шит) → адрес и режим.
+// Hero (структура по заказчику, правки 2026-12-09): заголовок воздушным Cormorant 400,
+// «Любовь» бирюзовым, портрет справа (десктоп) / после текста (мобайл).
 // Без v-reveal — это LCP-элемент.
+import portraitAvif from '~/assets/img/master-portret.avif'
+import portraitJpeg from '~/assets/img/master-portret.jpeg'
+
 const business = useBusinessInfo()
 const { telLink, telegramChat, bookMessage, maxChat, track } = useContacts()
 const { bookClick } = useContactSheet()
@@ -9,78 +12,95 @@ const { bookClick } = useContactSheet()
 
 <template>
   <section id="top" class="hero">
-    <div class="container hero__inner">
-      <h1 class="hero__title">Ваш личный эксперт по красоте</h1>
+    <div class="container hero__grid">
+      <div class="hero__content">
+        <h1 class="hero__title">Ваш личный эксперт по красоте</h1>
 
-      <p class="hero__lead">
-        <strong>Любовь</strong>. Частный косметолог. Работаю для тех, кто ценит
-        приватность и индивидуальный подход. С любовью к коже и делу,
-        в уютной атмосфере заботы.
-      </p>
+        <p class="hero__lead">
+          <strong>Любовь</strong>. Частный косметолог. Работаю для тех, кто ценит
+          приватность и индивидуальный подход. С любовью к коже и делу,
+          в уютной атмосфере заботы.
+        </p>
 
-      <p class="hero__place">Кабинет косметологии · м. {{ business.address.metro }}</p>
+        <p class="hero__place">Кабинет косметологии · м. {{ business.address.metro }}</p>
 
-      <div class="hero__badges">
-        <UBadge tone="accent">
-          <UIcon name="star" :size="13" />
-          {{ business.rating.value }} · {{ business.rating.count }} оценок на Яндекс.Картах
-        </UBadge>
-        <UBadge tone="gold">
-          <UIcon name="award" :size="13" />
-          «Хорошее место {{ business.rating.awardYear }}»
-        </UBadge>
+        <div class="hero__badges">
+          <UBadge tone="accent">
+            <UIcon name="star" :size="13" />
+            {{ business.rating.value }} · {{ business.rating.count }} оценок на Яндекс.Картах
+          </UBadge>
+          <UBadge tone="gold">
+            <UIcon name="award" :size="13" />
+            «Хорошее место {{ business.rating.awardYear }}»
+          </UBadge>
+        </div>
+
+        <div class="hero__actions">
+          <UButton
+            class="hero__book"
+            size="lg"
+            :href="telegramChat(bookMessage())"
+            target="_blank"
+            rel="noopener"
+            @click="bookClick($event, 'click_book_telegram')"
+          >
+            Записаться
+          </UButton>
+          <UButton
+            class="hero__book-desktop"
+            size="lg"
+            :href="telegramChat(bookMessage())"
+            target="_blank"
+            rel="noopener"
+            @click="track('click_book_telegram')"
+          >
+            <UIcon name="telegram" :size="18" />
+            Записаться в Telegram
+          </UButton>
+          <UButton
+            class="hero__book-desktop"
+            variant="outline"
+            size="lg"
+            :href="telLink"
+            @click="track('click_call')"
+          >
+            <UIcon name="phone" :size="18" />
+            Позвонить
+          </UButton>
+          <UButton
+            class="hero__book-desktop"
+            variant="outline"
+            size="lg"
+            :href="maxChat"
+            target="_blank"
+            rel="noopener"
+            @click="track('click_book_max')"
+          >
+            <UIcon name="max" :size="18" />
+            Записаться в MAX
+          </UButton>
+        </div>
+
+        <p class="hero__address">
+          {{ business.address.city }}, {{ business.address.street }} ·
+          {{ business.hours.text }}
+        </p>
       </div>
 
-      <div class="hero__actions">
-        <UButton
-          class="hero__book"
-          size="lg"
-          :href="telegramChat(bookMessage())"
-          target="_blank"
-          rel="noopener"
-          @click="bookClick($event, 'click_book_telegram')"
-        >
-          Записаться
-        </UButton>
-        <UButton
-          class="hero__book-desktop"
-          size="lg"
-          :href="telegramChat(bookMessage())"
-          target="_blank"
-          rel="noopener"
-          @click="track('click_book_telegram')"
-        >
-          <UIcon name="telegram" :size="18" />
-          Записаться в Telegram
-        </UButton>
-        <UButton
-          class="hero__book-desktop"
-          variant="outline"
-          size="lg"
-          :href="telLink"
-          @click="track('click_call')"
-        >
-          <UIcon name="phone" :size="18" />
-          Позвонить
-        </UButton>
-        <UButton
-          class="hero__book-desktop"
-          variant="outline"
-          size="lg"
-          :href="maxChat"
-          target="_blank"
-          rel="noopener"
-          @click="track('click_book_max')"
-        >
-          <UIcon name="max" :size="18" />
-          Записаться в MAX
-        </UButton>
-      </div>
-
-      <p class="hero__address">
-        {{ business.address.city }}, {{ business.address.street }} ·
-        {{ business.hours.text }}
-      </p>
+      <!-- Портрет мастера («Фото №1» из задачи): арка, AVIF с jpeg-fallback, eager — LCP -->
+      <figure class="hero__portrait">
+        <picture>
+          <source :srcset="portraitAvif" type="image/avif" />
+          <img
+            class="hero__portrait-photo"
+            :src="portraitJpeg"
+            alt="Любовь — мастер кабинета косметологии FaceSpaPlace"
+            width="960"
+            height="1280"
+            fetchpriority="high"
+          />
+        </picture>
+      </figure>
     </div>
   </section>
 </template>
@@ -94,15 +114,20 @@ const { bookClick } = useContactSheet()
     radial-gradient(50% 60% at 5% 90%, rgb(201 169 110 / 8%), transparent 60%),
     var(--c-bg);
 
-  &__inner {
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+    align-items: center;
     padding-block: var(--space-6);
   }
 
   &__title {
     font-family: var(--font-heading);
-    font-weight: 700;
+    font-weight: 400;
     font-size: var(--fs-h1);
-    line-height: 1.12;
+    letter-spacing: 0.01em;
+    line-height: 1.15;
   }
 
   &__lead {
@@ -112,7 +137,7 @@ const { bookClick } = useContactSheet()
     line-height: 1.7;
 
     strong {
-      color: var(--c-text);
+      color: var(--c-accent-dark);
       font-weight: 700;
     }
   }
@@ -150,10 +175,27 @@ const { bookClick } = useContactSheet()
     font-size: var(--fs-small);
     line-height: 1.6;
   }
+
+  &__portrait {
+    margin: 0;
+    min-height: 320px;
+    overflow: hidden;
+    border-radius: 200px 200px var(--radius-l) var(--radius-l);
+    box-shadow: var(--shadow-card);
+  }
+
+  &__portrait-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    // Лицо мастера — в верхней трети исходника: фиксируем фокус при вертикальном кропе
+    object-position: 50% 32%;
+  }
 }
 
 @media (min-width: 560px) {
-  .hero__inner {
+  .hero__grid {
     padding-block: var(--space-7) var(--space-6);
   }
 }
@@ -171,6 +213,17 @@ const { bookClick } = useContactSheet()
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+    gap: var(--space-7);
+  }
+
+  .hero__portrait {
+    min-height: 420px;
   }
 }
 </style>

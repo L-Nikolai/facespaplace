@@ -58,6 +58,7 @@ export default defineNuxtConfig({
   },
 
   css: [
+    '@fontsource/cormorant-garamond/400.css',
     '@fontsource/cormorant-garamond/600.css',
     '@fontsource/cormorant-garamond/700.css',
     '@fontsource/manrope/400.css',
