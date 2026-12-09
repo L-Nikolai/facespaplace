@@ -1,4 +1,4 @@
-// Дизайн-токены (CONTEXT §5): мягкий бирюзовый на тёплом почти-белом.
+// Дизайн-токены (CONTEXT §5): мягкий бирюзовый на светлом циане (задача клиента 2026-12-09).
 // CSS custom properties — доступны в компонентах без импортов.
 :root {
   // Палитра
@@ -6,7 +6,7 @@
   --c-accent-dark: #2e8b82;
   --c-accent-deep: #1f5e58;
   --c-accent-light: #e7f5f3;
-  --c-bg: #fbfaf7;
+  --c-bg: #e3fdfd;
   --c-surface: #fff;
   --c-text: #223b38;
   --c-text-muted: #6e8683;
