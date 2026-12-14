@@ -49,7 +49,7 @@ const jsonLd = [
     },
     offers: {
       '@type': 'Offer',
-      price: service.price,
+      ...(service.price != null ? { price: service.price } : {}),
       priceCurrency: 'RUB',
       url: pageUrl,
     },

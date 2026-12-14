@@ -16,7 +16,7 @@ const category = computed(() =>
   serviceCategories.find((category) => category.id === props.service.category),
 )
 
-const detail = computed(() => serviceDetails[props.service.category])
+const detail = computed(() => serviceDetails[props.service.slug])
 
 const bookLink = computed(() => telegramChat(bookMessage(props.service.name)))
 
@@ -38,18 +38,18 @@ const breadcrumbs = computed(() => [
         <p class="service-page-lead">{{ props.service.shortDescription }}</p>
 
         <div class="service-page-pricing">
-          <span class="service-page-price">{{ formatPrice(props.service.price) }} ₽</span>
+          <span v-if="props.service.price != null" class="service-page-price">
+            {{ formatPrice(props.service.price) }} ₽
+          </span>
+          <span v-else class="service-page-price">Номинал на ваш выбор</span>
           <UBadge v-if="props.service.durationMin" tone="accent">
             <UIcon name="clock" :size="13" />
             {{ formatDuration(props.service.durationMin) }}
           </UBadge>
-          <span v-if="props.service.marketAvg" class="service-page-market">
-            в Москве в среднем ~{{ formatPrice(props.service.marketAvg) }} ₽
-          </span>
         </div>
 
-        <div class="service-page-columns">
-          <div v-reveal class="service-page-block">
+        <div v-if="detail?.includes?.length || detail?.goodFor?.length" class="service-page-columns">
+          <div v-if="detail?.includes?.length" v-reveal class="service-page-block">
             <h2>Что входит</h2>
             <ul class="service-page-list">
               <li v-for="item in detail.includes" :key="item">
@@ -59,7 +59,7 @@ const breadcrumbs = computed(() => [
             </ul>
           </div>
 
-          <div v-reveal="80" class="service-page-block">
+          <div v-if="detail?.goodFor?.length" v-reveal="80" class="service-page-block">
             <h2>Кому подойдёт</h2>
             <ul class="service-page-list">
               <li v-for="item in detail.goodFor" :key="item">
@@ -70,7 +70,17 @@ const breadcrumbs = computed(() => [
           </div>
         </div>
 
-        <p v-reveal class="service-page-note">
+        <div v-if="detail?.after?.length" v-reveal="120" class="service-page-block">
+          <h2>Ощущения после</h2>
+          <ul class="service-page-list">
+            <li v-for="item in detail.after" :key="item">
+              <UIcon name="check" :size="16" />
+              <span>{{ item }}</span>
+            </li>
+          </ul>
+        </div>
+
+        <p v-if="detail?.note" v-reveal class="service-page-note">
           <UIcon name="shield" :size="18" />
           {{ detail.note }}
         </p>
@@ -109,7 +119,9 @@ const breadcrumbs = computed(() => [
             <li v-for="item in props.related" :key="item.slug">
               <NuxtLink :to="`/uslugi/${item.slug}`" class="service-page-related-card">
                 <span class="service-page-related-name">{{ item.name }}</span>
-                <span class="service-page-related-price">{{ formatPrice(item.price) }} ₽</span>
+                <span class="service-page-related-price">
+                  {{ item.price != null ? `${formatPrice(item.price)} ₽` : 'Номинал' }}
+                </span>
               </NuxtLink>
             </li>
           </ul>

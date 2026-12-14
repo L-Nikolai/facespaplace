@@ -1,12 +1,24 @@
-// Дизайн-токены (CONTEXT §5): мягкий бирюзовый на светлом циане (задача клиента 2026-12-09).
+// Дизайн-токены (CONTEXT §5): мягкий бирюзовый на тёплом почти-белом.
 // CSS custom properties — доступны в компонентах без импортов.
 :root {
-  // Палитра
-  --c-accent: #4fb3a9;
-  --c-accent-dark: #2e8b82;
-  --c-accent-deep: #1f5e58;
-  --c-accent-light: #e7f5f3;
-  --c-bg: #e3fdfd;
+  // Акцентная шкала — два варианта на сравнении (заказчик, 2026-12-09):
+  // переключать заменой активного блока целиком (4 строки).
+  // Прежняя: тёплая бирюза (H≈172°) — под тёплый фон #fbfaf7
+  // --c-accent: #4fb3a9;
+  // --c-accent-dark: #2e8b82;
+  // --c-accent-deep: #1f5e58;
+  // --c-accent-light: #e7f5f3;
+
+  // Новая: циановая (H≈185°) — тон в тон фону-циану #e3fdfd
+  --c-accent: #4eaeb6;
+  --c-accent-dark: #377981;
+  --c-accent-deep: #21585f;
+  --c-accent-light: #e5f4f5;
+
+  // Фон сайта — два варианта на сравнении (заказчик, 2026-12-09):
+  // переключать заменой активной строки, остальное трогать не нужно.
+  // --c-bg: #e3fdfd; //  светлый циан
+  --c-bg: #fbfaf7; // прежний: тёплый почти-белый
   --c-surface: #fff;
   --c-text: #223b38;
   --c-text-muted: #6e8683;
@@ -15,8 +27,8 @@
   --c-border: #e3eeec;
 
   // Типографика
-  --font-heading: 'Cormorant Garamond', 'Georgia', serif;
-  --font-body: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+  --font-heading: "Cormorant Garamond", "Georgia", serif;
+  --font-body: "Manrope", "Segoe UI", system-ui, sans-serif;
 
   // Fluid-типографика
   --fs-h1: clamp(2rem, 1.4rem + 2.6vw, 3rem);

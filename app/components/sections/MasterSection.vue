@@ -1,40 +1,47 @@
 <script setup lang="ts">
-// О мастере (CONTEXT §4): персональный бренд + YMYL-доверие.
-// Портрет и дипломы — плейсхолдер до материалов от заказчика (CONTEXT §11.1).
-const business = useBusinessInfo()
-const { telegramChat, bookMessage, maxChat, track } = useContacts()
-const { bookClick } = useContactSheet()
+// «Обо мне» (правки заказчицы 2026-12-14): текст от 1-го лица, фото №2,
+// преимущества от 1-го лица. Персональный бренд + YMYL-доверие.
+import portrait2Avif from "~/assets/img/master-2.avif";
+import portrait2Jpeg from "~/assets/img/master-2.jpeg";
+
+const { telegramChat, bookMessage, maxChat, track } = useContacts();
+const { bookClick } = useContactSheet();
 
 const advantages = [
-  'Стерильность и одноразовые расходные материалы',
-  'Объясняет каждый этап процедуры',
-  'Подбирает домашний уход',
-  'Остаётся на связи после процедуры',
-]
+  "Работаю со стерильными инструментами и одноразовыми материалами",
+  "Объясняю каждый этап процедуры",
+  "Подбираю домашний уход",
+  "Остаюсь на связи после процедуры",
+];
 </script>
 
 <template>
   <section id="master" class="section master">
     <div class="container master__grid">
-      <div v-reveal class="master__portrait" aria-hidden="true">
-        <span class="master__portrait-letter">{{ business.masterName.charAt(0) }}</span>
-        <span class="master__portrait-note">
-          Фото и дипломы — блок для материалов от заказчика
-        </span>
+      <div v-reveal class="master__portrait">
+        <picture>
+          <source :srcset="portrait2Avif" type="image/avif" />
+          <img
+            class="master__portrait-photo"
+            :src="portrait2Jpeg"
+            alt="Любовь — мастер кабинета косметологии FaceSpaPlace"
+            width="960"
+            height="1280"
+            loading="lazy"
+          />
+        </picture>
       </div>
 
       <div v-reveal="100" class="master__body">
-        <p class="section-kicker">О мастере</p>
-        <h2>Вас принимает {{ business.masterName }}</h2>
+        <p class="section-kicker">Обо мне</p>
+        <h2>Любовь, которая заботится о вашей красоте</h2>
         <p class="master__text">
-          Один мастер — от записи до результата. {{ business.masterName }} ведёт приём
-          лично: знает историю вашей кожи, подбирает домашний уход и остаётся
-          на связи после процедур.
-        </p>
-        <p class="master__text">
-          Подход — деликатность и долгосрочный результат: объясняет каждый этап,
-          работает без боли и не навязывает лишнего. По отзывам клиентов —
-          «специалист, к которому хочется возвращаться».
+          Я работаю в своём уютном кабинете, который создавала с любовью к
+          каждой детали. Обожаю свою работу и дарить вам удовольствие во время
+          уходовых процедур и массажей. После процедур я всегда остаюсь на
+          связи: подскажу, как поддержать результат, помогу подобрать домашний
+          уход и отвечу на любые вопросы. Приходите знакомиться — буду рада
+          позаботиться о вас 🤍
         </p>
 
         <ul class="master__advantages">
@@ -52,7 +59,7 @@ const advantages = [
             @click="bookClick($event, 'click_book_telegram')"
           >
             <UIcon name="telegram" :size="16" />
-            Записаться к {{ business.masterName }}
+            Записаться ко мне
           </UButton>
           <UButton
             variant="ghost"
@@ -81,39 +88,17 @@ const advantages = [
 }
 
 .master__portrait {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-3);
-  min-height: 260px;
-  padding: var(--space-5);
-  background:
-    radial-gradient(80% 80% at 20% 10%, rgb(79 179 169 / 14%), transparent 65%),
-    var(--c-accent-light);
+  margin: 0;
+  overflow: hidden;
   border-radius: var(--radius-l);
-  border: 1px dashed color-mix(in srgb, var(--c-accent) 45%, transparent);
+  box-shadow: var(--shadow-card);
 }
 
-.master__portrait-letter {
-  display: grid;
-  place-items: center;
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  background: var(--c-accent-dark);
-  color: #fff;
-  font-family: var(--font-heading);
-  font-size: 3rem;
-  font-weight: 600;
-}
-
-.master__portrait-note {
-  color: var(--c-accent-deep);
-  font-size: var(--fs-small);
-  text-align: center;
-  max-width: 220px;
-  opacity: 0.8;
+.master__portrait-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .master__text {
@@ -159,9 +144,9 @@ const advantages = [
   }
 
   .master__portrait {
-    min-height: 380px;
     position: sticky;
     top: 96px;
+    border-radius: 200px 200px var(--radius-l) var(--radius-l);
   }
 
   .master__actions {

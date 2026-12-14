@@ -44,10 +44,10 @@ useSeoMeta({
                   {{ formatDuration(service.durationMin) }}
                 </UBadge>
               </div>
-              <span class="uslugi-card__price">{{ formatPrice(service.price) }} ₽</span>
-              <span v-if="service.marketAvg" class="uslugi-card__market">
-                в Москве в среднем ~{{ formatPrice(service.marketAvg) }} ₽
+              <span v-if="service.price != null" class="uslugi-card__price">
+                {{ formatPrice(service.price) }} ₽
               </span>
+              <span v-else class="uslugi-card__price">Номинал на ваш выбор</span>
               <span class="uslugi-card__more">Подробнее →</span>
             </NuxtLink>
           </li>

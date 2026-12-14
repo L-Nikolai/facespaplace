@@ -1,63 +1,74 @@
 <script setup lang="ts">
-// О мастере (CONTEXT §4): персональный бренд + YMYL-доверие.
+// Обо мне (правки заказчицы 2026-12-14): текст от 1-го лица, видео из кабинета.
 // Дипломы/реквизиты — плейсхолдеры до материалов от заказчика (CONTEXT §11).
-const business = useBusinessInfo()
-const { maxChat, track } = useContacts()
+import masterVideo from "~/assets/video/lubov.mp4";
+
+const business = useBusinessInfo();
+const { maxChat, track } = useContacts();
 
 useSeoMeta({
-  title: 'Косметолог Любовь — кабинет FaceSpaPlace у м. Алма-Атинская',
+  title: "Обо мне — косметолог Любовь | FaceSpaPlace",
   description:
-    'Мастер-косметолог Любовь: эстетическая косметология без инъекций, стерильность, подбор домашнего ухода и связь после процедур. Рейтинг 5.0, «Хорошее место 2026».',
-  ogTitle: `Вас принимает ${business.masterName} — FaceSpaPlace`,
+    "Косметолог Любовь: уютный кабинет у м. Алма-Атинская, эстетическая косметология без инъекций, стерильность, подбор домашнего ухода и связь после процедур. Рейтинг 5.0.",
+  ogTitle: "Любовь, которая заботится о вашей красоте — FaceSpaPlace",
   ogDescription:
-    'Один мастер — от записи до результата. Деликатный подход, домашний уход, поддержка после процедур.',
-})
+    "Уютный кабинет, деликатный подход, домашний уход и поддержка после процедур.",
+});
 
 const principles = [
   {
-    title: 'Объясняет каждый этап',
-    text: 'Перед процедурой рассказывает, что будет происходить и почему; во время — предупреждает о каждом действии. Без «сюрпризов».',
+    title: "Объясняю каждый этап",
+    text: "Перед процедурой рассказываю, что будет происходить и почему; во время — предупреждаю о каждом действии. Без «сюрпризов».",
   },
   {
-    title: 'Работает без боли',
-    text: 'Деликатные техники и бережные составы. По отзывам — «чистка прошла спокойно, без дискомфорта».',
+    title: "Работаю без боли",
+    text: "Деликатные техники и бережные составы. По отзывам — «чистка прошла спокойно, без дискомфорта».",
   },
   {
-    title: 'Думает о долгосрочном результате',
-    text: 'Подбирает домашний уход и план процедур, чтобы кожа улучшалась между визитами.',
+    title: "Думаю о долгосрочном результате",
+    text: "Подбираю домашний уход и план процедур, чтобы кожа улучшалась между визитами.",
   },
   {
-    title: 'Остаётся на связи',
-    text: 'После процедуры уточняет, как чувствует себя кожа, и отвечает на вопросы по уходу.',
+    title: "Остаюсь на связи",
+    text: "После процедуры уточняю, как чувствует себя кожа, и отвечаю на вопросы по уходу.",
   },
-]
+];
 </script>
 
 <template>
   <main class="section">
     <div class="container">
-      <UBreadcrumbs :items="[{ name: 'Главная', to: '/' }, { name: 'О мастере' }]" />
+      <UBreadcrumbs
+        :items="[{ name: 'Главная', to: '/' }, { name: 'Обо мне' }]"
+      />
 
       <header class="master-head">
-        <div class="master-head__portrait" aria-hidden="true">
-          <span class="master-head__letter">{{ business.masterName.charAt(0) }}</span>
-          <span class="master-head__note">
-            Фото и дипломы — блок для материалов от заказчика
-          </span>
+        <div class="master-head__portrait">
+          <video
+            class="master-head__video"
+            :src="masterVideo"
+            controls
+            playsinline
+            preload="metadata"
+          />
         </div>
 
         <div class="master-head__body">
-          <p class="section-kicker">О мастере</p>
-          <h1>Вас принимает {{ business.masterName }}</h1>
+          <p class="section-kicker">Обо мне</p>
+          <h1>Любовь, которая заботится о вашей красоте</h1>
           <p class="master-head__lead">
-            Один мастер — от записи до результата. {{ business.masterName }} ведёт приём
-            лично: знает историю вашей кожи, подбирает домашний уход и остаётся
-            на связи после процедур.
+            Я работаю в своём уютном кабинете, который создавала с любовью к
+            каждой детали. Обожаю свою работу и дарить вам удовольствие во время
+            уходовых процедур и массажей. После процедур я всегда остаюсь на
+            связи: подскажу, как поддержать результат, помогу подобрать домашний
+            уход и отвечу на любые вопросы. Приходите знакомиться — буду рада
+            позаботиться о вас 🤍
           </p>
           <div class="master-head__badges">
             <UBadge tone="accent">
               <UIcon name="star" :size="13" />
-              {{ business.rating.value }} · {{ business.rating.count }} оценок на Яндекс.Картах
+              {{ business.rating.value }} · {{ business.rating.count }} оценок
+              на Яндекс.Картах
             </UBadge>
             <UBadge tone="gold">
               <UIcon name="award" :size="13" />
@@ -65,7 +76,10 @@ const principles = [
             </UBadge>
           </div>
           <div class="master-head__actions">
-            <UButton :href="`tel:${business.phone.tel}`" @click="track('click_call')">
+            <UButton
+              :href="`tel:${business.phone.tel}`"
+              @click="track('click_call')"
+            >
               <UIcon name="phone" :size="16" />
               Записаться
             </UButton>
@@ -85,7 +99,12 @@ const principles = [
       <section class="master-principles" aria-labelledby="principles-title">
         <h2>Подход к работе</h2>
         <div class="master-principles__grid">
-          <article v-for="principle in principles" :key="principle.title" v-reveal class="master-principle">
+          <article
+            v-for="principle in principles"
+            :key="principle.title"
+            v-reveal
+            class="master-principle"
+          >
             <h3>{{ principle.title }}</h3>
             <p>{{ principle.text }}</p>
           </article>
@@ -97,8 +116,9 @@ const principles = [
         <div class="master-docs__placeholder">
           <UIcon name="award" :size="28" />
           <p>
-            Блок для скан-копий дипломов и сертификатов мастера. Заполняется после
-            предоставления документов — для YMYL-доверия поисковых систем (CONTEXT §9).
+            Блок для скан-копий дипломов и сертификатов мастера. Заполняется
+            после предоставления документов — для YMYL-доверия поисковых систем
+            (CONTEXT §9).
           </p>
         </div>
       </section>
@@ -115,39 +135,16 @@ const principles = [
 }
 
 .master-head__portrait {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-3);
-  min-height: 260px;
-  padding: var(--space-5);
-  background:
-    radial-gradient(80% 80% at 20% 10%, rgb(79 179 169 / 14%), transparent 65%),
-    var(--c-accent-light);
+  overflow: hidden;
   border-radius: var(--radius-l);
-  border: 1px dashed color-mix(in srgb, var(--c-accent) 45%, transparent);
+  box-shadow: var(--shadow-card);
 }
 
-.master-head__letter {
-  display: grid;
-  place-items: center;
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  background: var(--c-accent-dark);
-  color: #fff;
-  font-family: var(--font-heading);
-  font-size: 3rem;
-  font-weight: 600;
-}
-
-.master-head__note {
-  color: var(--c-accent-deep);
-  font-size: var(--fs-small);
-  text-align: center;
-  max-width: 220px;
-  opacity: 0.8;
+.master-head__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .master-head__body h1 {
@@ -175,14 +172,11 @@ const principles = [
   margin-top: var(--space-5);
 }
 
-.master-principles {
-  margin-top: var(--space-7);
-}
-
 .master-principles h2,
 .master-docs h2 {
   font-family: var(--font-heading);
   font-size: var(--fs-h2);
+  margin-top: var(--space-4);
 }
 
 .master-principles__grid {

@@ -4,6 +4,8 @@ const business = useBusinessInfo()
 const { telLink, telegramChat, bookMessage, maxChat, track } = useContacts()
 const { bookClick } = useContactSheet()
 
+const menuOpen = ref(false)
+
 // Микроразметка организации на всех страницах (CONTEXT §9, JSON-LD MedicalClinic)
 useSchemaOrg()
 </script>
@@ -15,10 +17,10 @@ useSchemaOrg()
         <ULogo />
 
         <nav class="site-header__nav" aria-label="Основная навигация">
-          <NuxtLink to="/#uslugi">Услуги и цены</NuxtLink>
-          <NuxtLink to="/#master">Обо мне</NuxtLink>
-          <NuxtLink to="/#otzyvy">Отзывы</NuxtLink>
-          <NuxtLink to="/#kontakty">Контакты</NuxtLink>
+          <NuxtLink to="/uslugi">Услуги и цены</NuxtLink>
+          <NuxtLink to="/o-mastere">Обо мне</NuxtLink>
+          <NuxtLink to="/otzyvy">Отзывы</NuxtLink>
+          <NuxtLink to="/kontakty">Контакты</NuxtLink>
         </nav>
 
         <div class="site-header__actions">
@@ -41,6 +43,14 @@ useSchemaOrg()
           >
             Записаться
           </UButton>
+          <button
+            class="site-header__burger"
+            type="button"
+            aria-label="Открыть меню"
+            @click="menuOpen = true"
+          >
+            <UIcon name="menu" :size="24" />
+          </button>
         </div>
       </div>
     </header>
@@ -117,6 +127,8 @@ useSchemaOrg()
     <UBookingBar />
 
     <ContactSheet />
+
+    <UMobileMenu :open="menuOpen" @close="menuOpen = false" />
   </div>
 </template>
 
@@ -185,12 +197,36 @@ useSchemaOrg()
     }
   }
 
+  // Burger: навигация по страницам на мобиле (<900px, когда скрыт десктопный nav)
+  &__burger {
+    display: none;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    border: none;
+    border-radius: var(--radius-m);
+    background: transparent;
+    color: var(--c-accent-dark);
+    cursor: pointer;
+    transition: background var(--dur-fast) var(--ease-out);
+
+    &:hover {
+      background: var(--c-accent-light);
+    }
+  }
+
   @media (max-width: 640px) {
     &__phone {
       display: none;
     }
 
     &__phone-icon {
+      display: grid;
+    }
+  }
+
+  @media (max-width: 899px) {
+    &__burger {
       display: grid;
     }
   }

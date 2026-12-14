@@ -4,6 +4,8 @@ type IconName =
   | 'phone'
   | 'telegram'
   | 'max'
+  | 'menu'
+  | 'close'
   | 'star'
   | 'pin'
   | 'clock'
@@ -39,6 +41,12 @@ const icons: Record<IconName, IconDef> = {
       'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z',
       'M8 16V8l4 5 4-5v8',
     ],
+  },
+  menu: {
+    paths: ['M4 7h16', 'M4 12h16', 'M4 17h16'],
+  },
+  close: {
+    paths: ['M6 6l12 12', 'M18 6 6 18'],
   },
   star: {
     filled: true,

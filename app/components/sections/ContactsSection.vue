@@ -1,10 +1,11 @@
 <script setup lang="ts">
 // Контакты (CONTEXT §4): NAP, часы, карта по клику — фасад экономит ~1 МБ JS при загрузке.
-const business = useBusinessInfo()
-const { telLink, maxPhone, telegramChat, bookMessage, maxChat, track } = useContacts()
+const business = useBusinessInfo();
+const { telLink, maxPhone, telegramChat, bookMessage, maxChat, track } =
+  useContacts();
 
-const mapLoaded = ref(false)
-const mapSrc = 'https://yandex.ru/map-widget/v1/?ll=37.763764%2C55.630980&z=17'
+const mapLoaded = ref(false);
+const mapSrc = "https://yandex.ru/map-widget/v1/?ll=37.763764%2C55.630980&z=17";
 </script>
 
 <template>
@@ -12,7 +13,7 @@ const mapSrc = 'https://yandex.ru/map-widget/v1/?ll=37.763764%2C55.630980&z=17'
     <div class="container contacts__grid">
       <div v-reveal class="contacts__info">
         <p class="section-kicker">Контакты</p>
-        <h2>Как нас найти</h2>
+        <h2>Как меня найти</h2>
 
         <ul class="contacts__list">
           <li>
@@ -20,7 +21,8 @@ const mapSrc = 'https://yandex.ru/map-widget/v1/?ll=37.763764%2C55.630980&z=17'
             <div>
               <p>{{ business.address.city }}, {{ business.address.street }}</p>
               <p class="contacts__muted">
-                м. {{ business.address.metro }} · {{ business.address.metroDistanceM }} м пешком ·
+                м. {{ business.address.metro }} ·
+                {{ business.address.metroDistanceM }} м пешком ·
                 {{ business.address.district }}
               </p>
             </div>
@@ -29,10 +31,12 @@ const mapSrc = 'https://yandex.ru/map-widget/v1/?ll=37.763764%2C55.630980&z=17'
             <UIcon name="phone" :size="18" />
             <div>
               <p>
-                <a :href="telLink">{{ business.phone.display }}</a> — звонки и Telegram
+                <a :href="telLink">{{ business.phone.display }}</a> — звонки и
+                Telegram
               </p>
               <p class="contacts__muted">
-                <a :href="`tel:${maxPhone.tel}`">{{ maxPhone.display }}</a> — чат MAX
+                <a :href="`tel:${maxPhone.tel}`">{{ maxPhone.display }}</a> —
+                чат MAX
               </p>
             </div>
           </li>
@@ -40,14 +44,18 @@ const mapSrc = 'https://yandex.ru/map-widget/v1/?ll=37.763764%2C55.630980&z=17'
             <UIcon name="clock" :size="18" />
             <div>
               <p>{{ business.hours.text }}</p>
-              <p class="contacts__muted">Запись — по телефону и в мессенджерах</p>
+              <p class="contacts__muted">
+                Запись — по телефону и в мессенджерах
+              </p>
             </div>
           </li>
           <li>
             <UIcon name="shield" :size="18" />
             <div>
               <p>Парковка рядом, включая места для МГН</p>
-              <p class="contacts__muted">Оплата: {{ business.payment.join(' или ') }}</p>
+              <p class="contacts__muted">
+                Оплата: {{ business.payment.join(" или ") }}
+              </p>
             </div>
           </li>
         </ul>
@@ -77,7 +85,12 @@ const mapSrc = 'https://yandex.ru/map-widget/v1/?ll=37.763764%2C55.630980&z=17'
             <UIcon name="max" :size="16" />
             MAX
           </UButton>
-          <UButton variant="ghost" :href="business.links.yandexMaps" target="_blank" rel="noopener">
+          <UButton
+            variant="ghost"
+            :href="business.links.yandexMaps"
+            target="_blank"
+            rel="noopener"
+          >
             Яндекс.Карты
           </UButton>
         </div>

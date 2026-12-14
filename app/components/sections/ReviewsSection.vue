@@ -10,7 +10,12 @@ const business = useBusinessInfo()
     <div class="container">
       <div v-reveal class="section-head">
         <p class="section-kicker">Отзывы</p>
-        <h2>Что говорят клиенты</h2>
+        <h2>Ваши слова — моя мотивация</h2>
+        <p class="section-lead">
+          Я внимательно отношусь к обратной связи, ведь она помогает мне становиться
+          лучше. Загляните в отзывы моих клиентов — возможно, именно там вы найдёте
+          ответ на свой вопрос.
+        </p>
         <div class="reviews__aggregate">
           <UBadge tone="accent">
             <UIcon name="star" :size="13" />
