@@ -20,7 +20,12 @@ useSeoMeta({
 
       <header class="reviews-head">
         <p class="section-kicker">Отзывы</p>
-        <h1>Что говорят клиенты</h1>
+        <h1>Ваши слова — моя мотивация</h1>
+        <p class="reviews-head__lead">
+          Я внимательно отношусь к обратной связи, ведь она помогает мне становиться
+          лучше. Загляните в отзывы моих клиентов — возможно, именно там вы найдёте
+          ответ на свой вопрос.
+        </p>
         <div class="reviews-head__aggregate">
           <UBadge tone="accent">
             <UIcon name="star" :size="13" />
@@ -56,6 +61,14 @@ useSeoMeta({
           читать все {{ business.rating.reviewsCount }} отзывов
         </a>
       </p>
+
+      <div class="reviews-cta">
+        <UButton :href="business.links.yandexReviews" target="_blank" rel="noopener">
+          <UIcon name="star" :size="16" />
+          Оставить отзыв на Яндексе
+        </UButton>
+        <p class="reviews-cta__hint">Ваш отзыв — лучшая поддержка маленького кабинета.</p>
+      </div>
     </div>
   </main>
 </template>
@@ -70,6 +83,12 @@ useSeoMeta({
   margin-top: var(--space-3);
   font-family: var(--font-heading);
   font-size: var(--fs-h1);
+}
+
+.reviews-head__lead {
+  margin-top: var(--space-3);
+  color: var(--c-text-muted);
+  line-height: 1.7;
 }
 
 .reviews-head__aggregate {
@@ -138,6 +157,26 @@ useSeoMeta({
   margin-top: var(--space-5);
   color: var(--c-text-muted);
   font-size: var(--fs-small);
+}
+
+.reviews-cta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.reviews-cta__hint {
+  color: var(--c-text-muted);
+  font-size: var(--fs-small);
+}
+
+@media (max-width: 679px) {
+  .reviews-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
 }
 
 @media (width >= 680px) {

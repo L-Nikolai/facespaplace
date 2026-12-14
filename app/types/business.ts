@@ -39,6 +39,8 @@ export interface Rating {
 
 export interface Links {
   yandexMaps: string
+  /** Секция отзывов карточки на Яндекс.Картах — для кнопки «Оставить отзыв» */
+  yandexReviews: string
   /** Ник в Telegram без «@» (задача клиента, WEEEK 2026-12-06) */
   telegramHandle: string
   /** Ссылка-приглашение в чат MAX («Профиль → Пригласить друзей»); текст не предзаполняется */

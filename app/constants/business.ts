@@ -47,6 +47,8 @@ export const businessInfo: BusinessInfo = {
   ],
   links: {
     yandexMaps: "https://yandex.ru/maps/org/facespaplace/155658698739/",
+    yandexReviews:
+      "https://yandex.ru/maps/org/facespaplace/155658698739/reviews/",
     telegramHandle: "cosmetolog_sidorova",
     maxChat:
       "https://max.ru/u/f9LHodD0cOKO3sVg849vXTPODBsNyPutxW-vQGG4sfIDt48I0QctLQEFYDU",

@@ -44,6 +44,21 @@ const business = useBusinessInfo()
           </footer>
         </li>
       </ul>
+
+      <div v-reveal class="reviews__cta">
+        <UButton
+          variant="outline"
+          :href="business.links.yandexReviews"
+          target="_blank"
+          rel="noopener"
+        >
+          <UIcon name="star" :size="16" />
+          Оставить отзыв на Яндексе
+        </UButton>
+        <p class="reviews__cta-hint">
+          Ваш отзыв — лучшая поддержка маленького кабинета.
+        </p>
+      </div>
     </div>
   </section>
 </template>
@@ -113,6 +128,26 @@ const business = useBusinessInfo()
 .review-card__date {
   color: var(--c-text-muted);
   font-size: var(--fs-small);
+}
+
+.reviews__cta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.reviews__cta-hint {
+  color: var(--c-text-muted);
+  font-size: var(--fs-small);
+}
+
+@media (max-width: 679px) {
+  .reviews__cta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
 }
 
 @media (min-width: 680px) {
