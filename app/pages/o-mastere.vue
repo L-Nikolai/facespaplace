@@ -2,6 +2,7 @@
 // Обо мне (правки заказчицы 2026-12-14): текст от 1-го лица, видео из кабинета.
 // Дипломы/реквизиты — плейсхолдеры до материалов от заказчика (CONTEXT §11).
 import masterVideo from "~/assets/video/lubov.mp4";
+import videoPoster from "~/assets/img/master-video-poster.jpeg";
 
 const business = useBusinessInfo();
 const { maxChat, track } = useContacts();
@@ -44,12 +45,18 @@ const principles = [
 
       <header class="master-head">
         <div class="master-head__portrait">
+          <!-- preload="none" + poster: мобильные браузеры (в т.ч. WebView
+            Telegram) игнорируют preload="metadata" — без постера вместо
+            превью пустой прямоугольник. width/height задают пропорции до загрузки. -->
           <video
             class="master-head__video"
             :src="masterVideo"
+            :poster="videoPoster"
             controls
             playsinline
-            preload="metadata"
+            preload="none"
+            width="720"
+            height="1280"
           />
         </div>
 

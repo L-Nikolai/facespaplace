@@ -36,6 +36,7 @@ useSchemaOrg()
             <UIcon name="phone" :size="20" />
           </a>
           <UButton
+            class="site-header__book"
             :href="telegramChat(bookMessage())"
             target="_blank"
             rel="noopener"
@@ -212,6 +213,15 @@ useSchemaOrg()
 
     &:hover {
       background: var(--c-accent-light);
+    }
+  }
+
+  // На узких экранах (<480px) шапке не хватает места: логотип + телефон +
+  // кнопка + бургер ≈ 445px. Кнопку убираем — запись остаётся в hero,
+  // ленте записи внизу и мобильном меню.
+  @media (max-width: 480px) {
+    &__book {
+      display: none;
     }
   }
 
