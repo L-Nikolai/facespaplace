@@ -21,9 +21,9 @@ const mapSrc = "https://yandex.ru/map-widget/v1/?ll=37.763764%2C55.630980&z=17";
             <div>
               <p>{{ business.address.city }}, {{ business.address.street }}</p>
               <p class="contacts__muted">
-                м. {{ business.address.metro }} ·
-                {{ business.address.metroDistanceM }} м пешком ·
-                {{ business.address.district }}
+                {{ business.address.district }} · м.
+                {{ business.address.metro }} ·
+                {{ business.address.metroDistanceM }} м пешком
               </p>
             </div>
           </li>
@@ -125,6 +125,7 @@ const mapSrc = "https://yandex.ru/map-widget/v1/?ll=37.763764%2C55.630980&z=17";
 <style lang="scss" scoped>
 .contacts {
   background: var(--c-surface);
+  margin-top: 16px;
 }
 
 .contacts__grid {
