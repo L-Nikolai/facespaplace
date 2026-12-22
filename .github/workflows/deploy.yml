@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Еженедельная пересборка — scripts/fetch-rating.mjs (prebuild) обновляет
+  # числа рейтинга с Яндекс.Карт (гибрид, запрос заказчицы 2026-12-22).
+  schedule:
+    - cron: "17 4 * * 1" # понедельник 07:17 МСК
 
 permissions:
   contents: read

@@ -1,4 +1,5 @@
 import type { BusinessInfo } from "~/types/business";
+import ratingGenerated from "./rating.generated.json";
 
 /**
  * ⭐ Единый источник NAP-данных (CONTEXT §2, §9).
@@ -32,10 +33,13 @@ export const businessInfo: BusinessInfo = {
     closes: "20:00",
     days: [1, 2, 3, 4, 5, 6, 7],
   },
+  // Числа рейтинга — из rating.generated.json: scripts/fetch-rating.mjs обновляет
+  // их при каждой сборке (prebuild) и еженедельным cron (deploy.yml).
+  // Вручную — только год награды «Хорошее место».
   rating: {
-    value: 5.0,
-    count: 99,
-    reviewsCount: 91,
+    value: ratingGenerated.value,
+    count: ratingGenerated.count,
+    reviewsCount: ratingGenerated.reviewsCount,
     awardYear: 2026,
   },
   payment: ["Наличные", "Перевод"],

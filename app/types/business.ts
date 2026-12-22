@@ -30,6 +30,11 @@ export interface OpeningHours {
 }
 
 export interface Rating {
+  /**
+   * Числа рейтинга обновляются автоматически: scripts/fetch-rating.mjs парсит
+   * открытую карточку Яндекс.Карт в rating.generated.json (prebuild + еженедельный
+   * cron в deploy.yml). Вручную — только год награды.
+   */
   value: number
   count: number
   reviewsCount: number

@@ -13,6 +13,7 @@
   },
   "scripts": {
     "dev": "nuxt dev",
+    "prebuild": "node scripts/fetch-rating.mjs",
     "build": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",

@@ -36,6 +36,15 @@ export function useSchemaOrg() {
       opens: business.hours.opens,
       closes: business.hours.closes,
     },
+    // Рейтинг с Яндекс.Карт — числа из rating.generated.json (актуализируются при сборках)
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: business.rating.value,
+      ratingCount: business.rating.count,
+      reviewCount: business.rating.reviewsCount,
+      bestRating: 5,
+      worstRating: 1,
+    },
     sameAs: [business.links.yandexMaps],
     makesOffer: services.map((service) => ({
       '@type': 'Offer',

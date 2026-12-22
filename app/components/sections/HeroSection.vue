@@ -2,12 +2,12 @@
 // Hero (структура по заказчику, правки 2026-12-09): заголовок воздушным Cormorant 400,
 // «Любовь» бирюзовым, портрет справа (десктоп) / после текста (мобайл).
 // Без v-reveal — это LCP-элемент.
-import portraitAvif from '~/assets/img/master-portret.avif'
-import portraitJpeg from '~/assets/img/master-portret.jpeg'
+import portraitAvif from "~/assets/img/master-portret.avif";
+import portraitJpeg from "~/assets/img/master-portret.jpeg";
 
-const business = useBusinessInfo()
-const { telLink, telegramChat, bookMessage, maxChat, track } = useContacts()
-const { bookClick } = useContactSheet()
+const business = useBusinessInfo();
+const { telLink, telegramChat, bookMessage, maxChat, track } = useContacts();
+const { bookClick } = useContactSheet();
 </script>
 
 <template>
@@ -17,17 +17,18 @@ const { bookClick } = useContactSheet()
         <h1 class="hero__title">Ваш личный эксперт по красоте</h1>
 
         <p class="hero__lead">
-          <strong>Любовь</strong>. Частный косметолог. Работаю для тех, кто ценит
-          приватность и индивидуальный подход. С любовью к коже и делу,
-          в уютной атмосфере заботы.
+          <strong>Любовь</strong>. Частный косметолог. Работаю для тех, кто
+          ценит приватность и индивидуальный подход. С любовью к коже и делу, в
+          уютной атмосфере заботы.
         </p>
 
-        <p class="hero__place">Кабинет косметологии · м. {{ business.address.metro }}</p>
-
+        <p class="hero__place">
+          Кабинет косметологии · м. {{ business.address.metro }}
+        </p>
         <div class="hero__badges">
           <UBadge tone="accent">
             <UIcon name="star" :size="13" />
-            {{ business.rating.value }} · {{ business.rating.count }} оценок на Яндекс.Картах
+            {{ business.rating.value.toFixed(1) }} · {{ business.rating.count }} оценок на Яндекс.Картах
           </UBadge>
           <UBadge tone="gold">
             <UIcon name="award" :size="13" />

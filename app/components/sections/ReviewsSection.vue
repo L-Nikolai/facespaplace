@@ -19,7 +19,7 @@ const business = useBusinessInfo()
         <div class="reviews__aggregate">
           <UBadge tone="accent">
             <UIcon name="star" :size="13" />
-            {{ business.rating.value }}
+            {{ business.rating.value.toFixed(1) }}
           </UBadge>
           <span class="reviews__meta">
             {{ business.rating.count }} оценок ·

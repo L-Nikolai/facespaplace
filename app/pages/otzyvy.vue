@@ -1,15 +1,15 @@
 <script setup lang="ts">
 // Отзывы (CONTEXT §4): полный список курируемых отзывов + ссылка на источник.
+// Числа рейтинга — из rating.generated.json (обновляются скриптом при сборках).
 import { reviews } from '~/constants/reviews'
 
 const business = useBusinessInfo()
 
 useSeoMeta({
-  title: 'Отзывы о кабинете FaceSpaPlace — рейтинг 5.0 на Яндекс.Картах',
-  description:
-    '91 отзыв с рейтингом 5.0 о косметологе FaceSpaPlace: чистки, массажи лица, пилинги, брови и ресницы. Читайте реальные отзывы клиентов на Яндекс.Картах.',
+  title: `Отзывы о кабинете FaceSpaPlace — рейтинг ${business.rating.value.toFixed(1)} на Яндекс.Картах`,
+  description: `Отзывы (${business.rating.reviewsCount}) с рейтингом ${business.rating.value.toFixed(1)} о косметологе FaceSpaPlace: чистки, массажи лица, пилинги, брови и ресницы. Читайте реальные отзывы клиентов на Яндекс.Картах.`,
+  ogDescription: `Рейтинг ${business.rating.value.toFixed(1)} — ${business.rating.count} оценок на Яндекс.Картах.`,
   ogTitle: 'Отзывы клиентов — FaceSpaPlace',
-  ogDescription: `Рейтинг ${business.rating.value} — ${business.rating.count} оценок на Яндекс.Картах.`,
 })
 </script>
 
@@ -29,7 +29,7 @@ useSeoMeta({
         <div class="reviews-head__aggregate">
           <UBadge tone="accent">
             <UIcon name="star" :size="13" />
-            {{ business.rating.value }}
+            {{ business.rating.value.toFixed(1) }}
           </UBadge>
           <span class="reviews-head__meta">
             {{ business.rating.count }} оценок ·
