@@ -26,10 +26,18 @@ const { bookClick } = useContactSheet();
           Кабинет косметологии · м. {{ business.address.metro }}
         </p>
         <div class="hero__badges">
-          <UBadge tone="accent">
-            <UIcon name="star" :size="13" />
-            {{ business.rating.value.toFixed(1) }} · {{ business.rating.count }} оценок на Яндекс.Картах
-          </UBadge>
+          <a
+            class="hero__rating-link"
+            :href="business.links.yandexReviews"
+            target="_blank"
+            rel="noopener"
+            aria-label="Отзывы на Яндекс.Картах"
+          >
+            <UBadge tone="accent">
+              <UIcon name="star" :size="13" />
+              {{ business.rating.value.toFixed(1) }} · {{ business.rating.count }} оценок на Яндекс.Картах
+            </UBadge>
+          </a>
           <UBadge tone="gold">
             <UIcon name="award" :size="13" />
             «Хорошее место {{ business.rating.awardYear }}»
@@ -157,6 +165,16 @@ const { bookClick } = useContactSheet();
     flex-wrap: wrap;
     gap: var(--space-2);
     margin-top: var(--space-4);
+  }
+
+  &__rating-link {
+    display: inline-flex;
+    text-decoration: none;
+    transition: opacity var(--dur-fast) var(--ease-out);
+
+    &:hover {
+      opacity: 0.85;
+    }
   }
 
   &__actions {

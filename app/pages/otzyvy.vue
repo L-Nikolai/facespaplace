@@ -27,10 +27,18 @@ useSeoMeta({
           ответ на свой вопрос.
         </p>
         <div class="reviews-head__aggregate">
-          <UBadge tone="accent">
-            <UIcon name="star" :size="13" />
-            {{ business.rating.value.toFixed(1) }}
-          </UBadge>
+          <a
+            class="reviews-head__rating-link"
+            :href="business.links.yandexReviews"
+            target="_blank"
+            rel="noopener"
+            aria-label="Отзывы на Яндекс.Картах"
+          >
+            <UBadge tone="accent">
+              <UIcon name="star" :size="13" />
+              {{ business.rating.value.toFixed(1) }}
+            </UBadge>
+          </a>
           <span class="reviews-head__meta">
             {{ business.rating.count }} оценок ·
             {{ business.rating.reviewsCount }}
@@ -97,6 +105,16 @@ useSeoMeta({
   flex-wrap: wrap;
   gap: var(--space-3);
   margin-top: var(--space-4);
+}
+
+.reviews-head__rating-link {
+  display: inline-flex;
+  text-decoration: none;
+  transition: opacity var(--dur-fast) var(--ease-out);
+
+  &:hover {
+    opacity: 0.85;
+  }
 }
 
 .reviews-head__meta {

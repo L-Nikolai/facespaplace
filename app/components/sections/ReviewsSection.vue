@@ -17,10 +17,18 @@ const business = useBusinessInfo()
           ответ на свой вопрос.
         </p>
         <div class="reviews__aggregate">
-          <UBadge tone="accent">
-            <UIcon name="star" :size="13" />
-            {{ business.rating.value.toFixed(1) }}
-          </UBadge>
+          <a
+            class="reviews__rating-link"
+            :href="business.links.yandexReviews"
+            target="_blank"
+            rel="noopener"
+            aria-label="Отзывы на Яндекс.Картах"
+          >
+            <UBadge tone="accent">
+              <UIcon name="star" :size="13" />
+              {{ business.rating.value.toFixed(1) }}
+            </UBadge>
+          </a>
           <span class="reviews__meta">
             {{ business.rating.count }} оценок ·
             {{ business.rating.reviewsCount }}
@@ -74,6 +82,16 @@ const business = useBusinessInfo()
   flex-wrap: wrap;
   gap: var(--space-3);
   margin-top: var(--space-3);
+}
+
+.reviews__rating-link {
+  display: inline-flex;
+  text-decoration: none;
+  transition: opacity var(--dur-fast) var(--ease-out);
+
+  &:hover {
+    opacity: 0.85;
+  }
 }
 
 .reviews__meta {
