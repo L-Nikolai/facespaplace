@@ -1,8 +1,13 @@
 <script setup lang="ts">
 // Каталог услуг (CONTEXT §4): группировка по категориям, ссылки на страницы услуг.
+// Курсы массажа лица — первой секцией (задача заказчицы 2026-12-22), карточки
+// выделены цветом.
 import { services, serviceCategories } from '~/constants/services'
+import { massageCourses } from '~/constants/courses'
 
 const business = useBusinessInfo()
+const { telegramChat } = useContacts()
+const { bookClick } = useContactSheet()
 
 useSeoMeta({
   title: 'Услуги и цены косметолога у м. Алма-Атинская — прайс | FaceSpaPlace',
@@ -25,6 +30,42 @@ useSeoMeta({
           Оплата: {{ business.payment.join(' или ') }}.
 </p>
       </header>
+
+      <section
+        class="uslugi-group uslugi-group--courses"
+        aria-labelledby="group-courses"
+      >
+        <h2 id="group-courses" class="uslugi-group__title">Курсы массажа лица</h2>
+        <p class="uslugi-group__desc">
+          Курс из 10 сеансов 2–3 раза в неделю: результат накапливается от визита
+          к визиту, а каждый сеанс выходит дешевле разового.
+        </p>
+
+        <ul class="uslugi-grid">
+          <li v-for="course in massageCourses" :key="course.name">
+            <article class="uslugi-card uslugi-card--course">
+              <div class="uslugi-card__top">
+                <span class="uslugi-card__name">{{ course.name }}</span>
+                <UBadge tone="gold">10 сеансов</UBadge>
+              </div>
+              <span class="uslugi-card__price">{{ course.price }}</span>
+              <span class="uslugi-card__per">
+                {{ course.perSession }} вместо {{ course.perSessionOld }} за сеанс ·
+                курс 10 сеансов
+              </span>
+              <a
+                class="uslugi-card__cta"
+                :href="telegramChat(`Здравствуйте! Хочу записаться на курс «${course.name}»`)"
+                target="_blank"
+                rel="noopener"
+                @click="bookClick($event, 'click_book_telegram', course.name)"
+              >
+                Записаться
+              </a>
+            </article>
+          </li>
+        </ul>
+      </section>
 
       <section
         v-for="category in serviceCategories"
@@ -148,6 +189,40 @@ useSeoMeta({
   color: var(--c-accent-dark);
   font-weight: 600;
   font-size: var(--fs-small);
+}
+
+// Карточки курсов — выделены цветом и идут первыми в прайсе
+.uslugi-card--course {
+  background: var(--c-accent-light);
+  border-color: color-mix(in srgb, var(--c-accent) 45%, transparent);
+}
+
+.uslugi-card__per {
+  color: var(--c-text-muted);
+  font-size: var(--fs-small);
+  line-height: 1.6;
+}
+
+.uslugi-card__cta {
+  align-self: flex-start;
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 1.3rem;
+  border: 1px solid var(--c-accent-dark);
+  border-radius: 999px;
+  color: var(--c-accent-deep);
+  font-weight: 700;
+  font-size: var(--fs-small);
+  text-decoration: none;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+
+  &:hover {
+    background: var(--c-accent-dark);
+    color: #fff;
+  }
 }
 
 @media (width >= 680px) {

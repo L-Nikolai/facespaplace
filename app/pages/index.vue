@@ -15,6 +15,7 @@ useSeoMeta({
 <template>
   <main>
     <HeroSection />
+    <CoursesBanner />
     <ServicesSection />
     <MasterSection />
     <StepsSection />

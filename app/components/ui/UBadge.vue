@@ -26,6 +26,7 @@ const props = withDefaults(
   line-height: 1.4;
   justify-content: center;
   min-width: 4.8rem;
+  white-space: nowrap;
 
   &--accent {
     background: var(--c-accent-light);

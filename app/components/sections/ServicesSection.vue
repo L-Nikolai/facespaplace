@@ -171,29 +171,6 @@ function selectCategory(id: string | null) {
         </li>
       </ul>
 
-      <div
-        v-if="!activeCategory || activeCategory === 'massazh-lica'"
-        v-reveal
-        class="services__courses"
-      >
-        <div class="services__courses-text">
-          <h3 class="services__courses-title">Курсы массажа лица</h3>
-          <p>
-            Курс процедур эффективнее разовых визитов: результат накапливается,
-            а кожа получает системный уход. Курс из 10 процедур — выгоднее на
-            10–15%.
-          </p>
-        </div>
-        <UButton
-          :href="telegramChat(bookMessage('Курс массажа лица'))"
-          target="_blank"
-          rel="noopener"
-          @click="bookClick($event, 'click_book_telegram', 'Курс массажа лица')"
-        >
-          Записаться на курс
-        </UButton>
-      </div>
-
       <p class="services__note">
         Оплата: {{ business.payment.join(" или ") }}. Полный прайс также в
         <a :href="business.links.yandexMaps" target="_blank" rel="noopener">
@@ -343,36 +320,6 @@ function selectCategory(id: string | null) {
   color: var(--c-accent-deep);
 }
 
-.services__courses {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  margin-top: var(--space-5);
-  padding: var(--space-4) var(--space-5);
-  background: var(--c-accent-light);
-  border: 1px solid color-mix(in srgb, var(--c-accent) 40%, transparent);
-  border-radius: var(--radius-m);
-  transition: box-shadow var(--dur-fast) var(--ease-out);
-
-  &:hover {
-    box-shadow: var(--shadow-card-hover);
-  }
-}
-
-.services__courses-title {
-  font-family: var(--font-heading);
-  font-size: var(--fs-h3);
-  font-weight: 600;
-}
-
-.services__courses-text p {
-  margin-top: var(--space-1);
-  color: var(--c-text-muted);
-  font-size: var(--fs-small);
-  line-height: 1.6;
-}
-
 .service-card__footer {
   margin-top: auto;
   display: flex;
@@ -400,13 +347,6 @@ function selectCategory(id: string | null) {
 @media (min-width: 680px) {
   .services__grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 679px) {
-  .services__courses {
-    flex-direction: column;
-    align-items: flex-start;
   }
 }
 
