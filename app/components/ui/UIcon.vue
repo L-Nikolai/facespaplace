@@ -13,6 +13,8 @@ type IconName =
   | 'check'
   | 'shield'
   | 'award'
+  | 'arrow-left'
+  | 'arrow-right'
 
 interface IconDef {
   paths: string[]
@@ -71,6 +73,12 @@ const icons: Record<IconName, IconDef> = {
   },
   award: {
     paths: ['M12 14a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z', 'M15.5 13 17 22l-5-3-5 3 1.5-9'],
+  },
+  'arrow-left': {
+    paths: ['M19 12H5', 'M12 19l-7-7 7-7'],
+  },
+  'arrow-right': {
+    paths: ['M5 12h14', 'M12 5l7 7-7 7'],
   },
 }
 

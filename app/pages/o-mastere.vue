@@ -3,6 +3,11 @@
 // Дипломы/реквизиты — плейсхолдеры до материалов от заказчика (CONTEXT §11).
 import masterVideo from "~/assets/video/lubov.mp4";
 import videoPoster from "~/assets/img/master-video-poster.jpeg";
+import certDiplom from "~/assets/img/cert-diplom-spa-estetist.jpeg";
+import certCollagene from "~/assets/img/cert-collagene-couperose.jpeg";
+import certGeltek from "~/assets/img/cert-geltek-desincrustation.jpeg";
+import certMassage from "~/assets/img/cert-mirk-sensitiv-massage.jpeg";
+import certMicrocurrent from "~/assets/img/cert-mirk-microcurrent.jpeg";
 
 const business = useBusinessInfo();
 const { maxChat, track } = useContacts();
@@ -34,6 +39,77 @@ const principles = [
     text: "После процедуры уточняю, как чувствует себя кожа, и отвечаю на вопросы по уходу.",
   },
 ];
+
+// Сертификаты мастера (материалы от заказчицы 2026-12-21): порядок хронологический,
+// клик открывает полноразмерный документ в новой вкладке. Контент для YMYL-доверия (CONTEXT §9).
+const certificates = [
+  {
+    src: certDiplom,
+    alt: "Диплом о профессиональной переподготовке «Специалист в области прикладной эстетики (SPA-эстетист)», МИРК им. З.М. Никифоровой, 2022",
+    width: 1600,
+    height: 1200,
+    caption: "SPA-эстетист — МИРК, 2022",
+  },
+  {
+    src: certCollagene,
+    alt: "Сертификат семинара Collagene 3D Medical «Инновационные технологии коллагенотерапии в коррекции купероза», апрель 2023",
+    width: 1200,
+    height: 1600,
+    caption: "Коллагенотерапия купероза — Collagene 3D Medical, 2023",
+  },
+  {
+    src: certMicrocurrent,
+    alt: "Сертификат МИРК о прохождении курса «Микротоковая терапия лица и тела», июль 2026",
+    width: 1600,
+    height: 1131,
+    caption: "Микротоковая терапия лица и тела — МИРК, 2026",
+  },
+  {
+    src: certMassage,
+    alt: "Сертификат МИРК о прохождении курса «Сенситивно-чувственный массаж», октябрь 2026",
+    width: 1600,
+    height: 1131,
+    caption: "Сенситивно-чувственный массаж — МИРК, 2026",
+  },
+  {
+    src: certGeltek,
+    alt: "Сертификат семинара GELTEK «Гальваническая дезинкрустация в арсенале практикующего косметолога»",
+    width: 1200,
+    height: 1600,
+    caption: "Гальваническая дезинкрустация — GELTEK",
+  },
+];
+
+// Карусель — нативный scroll-snap, без библиотек (CONTEXT §7): свайп на тач-
+// устройствах, стрелки листают по одной карточке и дизейблятся на краях.
+const docsTrack = ref<HTMLElement | null>(null);
+const atStart = ref(true);
+const atEnd = ref(false);
+
+function scrollDocs(direction: 1 | -1) {
+  const track = docsTrack.value;
+  if (!track) return;
+  const card = track.querySelector<HTMLElement>(".master-docs__item");
+  const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+  const step = (card?.offsetWidth ?? track.clientWidth) + gap;
+  track.scrollBy({ left: direction * step, behavior: "smooth" });
+}
+
+function updateDocsArrows() {
+  const track = docsTrack.value;
+  if (!track) return;
+  atStart.value = track.scrollLeft <= 4;
+  atEnd.value = track.scrollLeft >= track.scrollWidth - track.clientWidth - 4;
+}
+
+onMounted(() => {
+  docsTrack.value?.addEventListener("scroll", updateDocsArrows, { passive: true });
+  updateDocsArrows();
+});
+
+onBeforeUnmount(() => {
+  docsTrack.value?.removeEventListener("scroll", updateDocsArrows);
+});
 </script>
 
 <template>
@@ -74,7 +150,7 @@ const principles = [
           <div class="master-head__badges">
             <UBadge tone="accent">
               <UIcon name="star" :size="13" />
-              {{ business.rating.value }} · {{ business.rating.count }} оценок
+              {{ business.rating.value.toFixed(1) }} · {{ business.rating.count }} оценок
               на Яндекс.Картах
             </UBadge>
             <UBadge tone="gold">
@@ -119,15 +195,60 @@ const principles = [
       </section>
 
       <section class="master-docs" aria-labelledby="docs-title">
-        <h2>Образование и сертификаты</h2>
-        <div class="master-docs__placeholder">
-          <UIcon name="award" :size="28" />
-          <p>
-            Блок для скан-копий дипломов и сертификатов мастера. Заполняется
-            после предоставления документов — для YMYL-доверия поисковых систем
-            (CONTEXT §9).
-          </p>
+        <div class="master-docs__head">
+          <h2 id="docs-title">Образование и сертификаты</h2>
+          <div class="master-docs__arrows">
+            <button
+              class="master-docs__arrow"
+              type="button"
+              :disabled="atStart"
+              aria-label="Предыдущий сертификат"
+              @click="scrollDocs(-1)"
+            >
+              <UIcon name="arrow-left" :size="20" />
+            </button>
+            <button
+              class="master-docs__arrow"
+              type="button"
+              :disabled="atEnd"
+              aria-label="Следующий сертификат"
+              @click="scrollDocs(1)"
+            >
+              <UIcon name="arrow-right" :size="20" />
+            </button>
+          </div>
         </div>
+
+        <ul
+          ref="docsTrack"
+          class="master-docs__track"
+          aria-label="Сертификаты мастера"
+        >
+          <li
+            v-for="certificate in certificates"
+            v-reveal
+            :key="certificate.src"
+            class="master-docs__item"
+          >
+            <a
+              class="master-docs__link"
+              :href="certificate.src"
+              target="_blank"
+              rel="noopener"
+              :aria-label="`Открыть документ в новом окне: ${certificate.caption}`"
+            >
+              <img
+                class="master-docs__image"
+                :src="certificate.src"
+                :alt="certificate.alt"
+                :width="certificate.width"
+                :height="certificate.height"
+                loading="lazy"
+              />
+            </a>
+            <p class="master-docs__caption">{{ certificate.caption }}</p>
+          </li>
+        </ul>
       </section>
     </div>
   </main>
@@ -216,28 +337,87 @@ const principles = [
   margin-top: var(--space-7);
 }
 
-.master-docs__placeholder {
+.master-docs__head {
   display: flex;
-  flex-direction: column;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-3);
   margin-top: var(--space-4);
-  padding: var(--space-6);
-  text-align: center;
-  background: var(--c-bg);
-  border: 1px dashed var(--c-border);
-  border-radius: var(--radius-l);
+}
+
+.master-docs__arrows {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.master-docs__arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: var(--c-accent-light);
+  color: var(--c-accent-deep);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out);
+
+  &:hover {
+    background: color-mix(in srgb, var(--c-accent-light) 70%, var(--c-accent));
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+}
+
+.master-docs__track {
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(72vw, 320px);
+  gap: var(--space-3);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.master-docs__item {
+  scroll-snap-align: start;
+}
+
+.master-docs__link {
+  display: block;
+  overflow: hidden;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--dur-fast) var(--ease-out);
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.master-docs__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.master-docs__caption {
+  margin-top: var(--space-2);
   color: var(--c-text-muted);
-}
-
-.master-docs__placeholder svg {
-  color: var(--c-accent-dark);
-}
-
-.master-docs__placeholder p {
-  max-width: 480px;
   font-size: var(--fs-small);
-  line-height: 1.7;
+  line-height: 1.5;
 }
 
 @media (width >= 720px) {
