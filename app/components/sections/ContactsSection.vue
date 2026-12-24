@@ -5,7 +5,28 @@ const { telLink, maxPhone, telegramChat, bookMessage, maxChat, track } =
   useContacts();
 
 const mapLoaded = ref(false);
-const mapSrc = "https://yandex.ru/map-widget/v1/?ll=37.763764%2C55.630980&z=17";
+const mapSrcReady = ref(false);
+/** Множитель размеров iframe: виджет карты рисует контент в device-пикселях
+ * (делит на devicePixelRatio) — на DPR=3 карта сжата в 3 раза (баг на
+ * мобильных, 2026-12-24). Компенсируем, увеличивая iframe, контейнер
+ * обрезает излишек. SSR и DPR=1 — без масштабирования. */
+const dprScale = ref(1);
+// pt — метка-точка кабинета на карте (pm2rdm — красная круглая);
+// координаты — из business.address.geo (единый источник с JSON-LD)
+const { lat, lng } = business.address.geo;
+const mapSrc = `https://yandex.ru/map-widget/v1/?ll=${lng}%2C${lat}&z=17&pt=${lng}%2C${lat}%2Cpm2rdm`;
+
+// Пустой iframe монтируем первым (layout без src рассчитывается сразу),
+// src задаём после двух кадров — виджет стартует с корректными размерами.
+async function showMap() {
+  dprScale.value = Math.max(1, Math.round(window.devicePixelRatio || 1));
+  mapLoaded.value = true;
+  await nextTick();
+  await new Promise((resolve) =>
+    requestAnimationFrame(() => requestAnimationFrame(resolve)),
+  );
+  mapSrcReady.value = true;
+}
 </script>
 
 <template>
@@ -101,7 +122,7 @@ const mapSrc = "https://yandex.ru/map-widget/v1/?ll=37.763764%2C55.630980&z=17";
           v-if="!mapLoaded"
           class="contacts__map-facade"
           type="button"
-          @click="mapLoaded = true"
+          @click="showMap"
         >
           <UIcon name="pin" :size="28" />
           <span class="contacts__map-title">Показать карту</span>
@@ -112,7 +133,8 @@ const mapSrc = "https://yandex.ru/map-widget/v1/?ll=37.763764%2C55.630980&z=17";
         <iframe
           v-else
           class="contacts__map-frame"
-          :src="mapSrc"
+          :src="mapSrcReady ? mapSrc : undefined"
+          :style="{ width: `${100 * dprScale}%`, height: `${340 * dprScale}px` }"
           title="Карта: FaceSpaPlace на Яндекс.Картах"
           loading="lazy"
           allowfullscreen
@@ -171,7 +193,10 @@ const mapSrc = "https://yandex.ru/map-widget/v1/?ll=37.763764%2C55.630980&z=17";
 }
 
 .contacts__map {
-  min-height: 280px;
+  position: relative;
+  height: 340px;
+  overflow: hidden;
+  border-radius: var(--radius-l);
 }
 
 .contacts__map-facade {
@@ -210,11 +235,7 @@ const mapSrc = "https://yandex.ru/map-widget/v1/?ll=37.763764%2C55.630980&z=17";
 }
 
 .contacts__map-frame {
-  width: 100%;
-  min-height: 320px;
-  height: 100%;
   border: none;
-  border-radius: var(--radius-l);
 }
 
 @media (min-width: 880px) {
