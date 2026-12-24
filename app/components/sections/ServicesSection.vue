@@ -7,7 +7,7 @@ const business = useBusinessInfo();
 const { telegramChat, bookMessage } = useContacts();
 const { bookClick } = useContactSheet();
 
-const activeCategory = ref<string | null>(null);
+const activeCategory = ref<string | null>("massazh-lica");
 
 const chipsEl = ref<HTMLElement | null>(null);
 const chipsThumbEl = ref<HTMLElement | null>(null);
