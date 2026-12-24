@@ -1,8 +1,33 @@
 <script setup lang="ts">
 // Отзывы (CONTEXT §4): агрегат рейтинга + карточки с Карт + ссылка на источник (доверие).
+// На мобильных (<680px) показываем первые 3, остальные — по кнопке
+// «Показать ещё» с каскадной анимацией (задача заказчицы 2026-12-24).
 import { reviews } from '~/constants/reviews'
 
 const business = useBusinessInfo()
+
+const VISIBLE_MOBILE = 3
+const expanded = ref(false)
+const isMobile = ref(false)
+
+let mobileQuery: MediaQueryList | null = null
+function syncIsMobile() {
+  isMobile.value = mobileQuery?.matches ?? false
+}
+
+onMounted(() => {
+  mobileQuery = window.matchMedia('(max-width: 679px)')
+  syncIsMobile()
+  mobileQuery.addEventListener('change', syncIsMobile)
+})
+
+onBeforeUnmount(() => {
+  mobileQuery?.removeEventListener('change', syncIsMobile)
+})
+
+const moreLabel = computed(() =>
+  expanded.value ? 'Свернуть' : `Показать ещё ${reviews.length - VISIBLE_MOBILE}`,
+)
 </script>
 
 <template>
@@ -38,7 +63,10 @@ const business = useBusinessInfo()
         </div>
       </div>
 
-      <ul class="reviews__grid">
+      <ul
+        class="reviews__grid"
+        :class="{ 'reviews__grid--expanded': expanded }"
+      >
         <li v-for="review in reviews" :key="review.author + review.date" v-reveal class="review-card">
           <div class="review-card__stars" aria-hidden="true">
             <UIcon v-for="i in 5" :key="i" name="star" :size="14" />
@@ -52,6 +80,23 @@ const business = useBusinessInfo()
           </footer>
         </li>
       </ul>
+
+      <div v-if="isMobile && reviews.length > VISIBLE_MOBILE" class="reviews__more">
+        <button
+          class="reviews__more-btn"
+          type="button"
+          :aria-expanded="expanded"
+          @click="expanded = !expanded"
+        >
+          <span>{{ moreLabel }}</span>
+          <UIcon
+            name="chevron-down"
+            :size="16"
+            class="reviews__more-icon"
+            :class="{ 'reviews__more-icon--open': expanded }"
+          />
+        </button>
+      </div>
 
       <div v-reveal class="reviews__cta">
         <UButton
@@ -106,6 +151,89 @@ const business = useBusinessInfo()
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-3);
+}
+
+// Мобильный режим «показать ещё»: до гидратации карточки 4+ скрыты CSS-ом
+// (без мигания), при раскрытии — каскадное появление с задержками
+@media (max-width: 679px) {
+  .reviews__grid:not(.reviews__grid--expanded) .review-card:nth-child(n + 4) {
+    display: none;
+  }
+
+  .reviews__grid--expanded .review-card:nth-child(n + 4) {
+    animation: review-in 0.5s var(--ease-out) backwards;
+  }
+
+  .reviews__grid--expanded .review-card:nth-child(4) {
+    animation-delay: 60ms;
+  }
+
+  .reviews__grid--expanded .review-card:nth-child(5) {
+    animation-delay: 140ms;
+  }
+
+  .reviews__grid--expanded .review-card:nth-child(6) {
+    animation-delay: 220ms;
+  }
+
+  .reviews__grid--expanded .review-card:nth-child(7) {
+    animation-delay: 300ms;
+  }
+
+  .reviews__grid--expanded .review-card:nth-child(8) {
+    animation-delay: 380ms;
+  }
+
+  .reviews__grid--expanded .review-card:nth-child(n + 9) {
+    animation-delay: 460ms;
+  }
+}
+
+@keyframes review-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+.reviews__more {
+  margin-top: var(--space-4);
+  display: flex;
+  justify-content: center;
+}
+
+.reviews__more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.7rem 1.6rem;
+  border: 1px solid var(--c-border);
+  border-radius: 999px;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--fs-small);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out);
+
+  &:hover {
+    border-color: var(--c-accent);
+  }
+}
+
+.reviews__more-icon {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.reviews__more-icon--open {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reviews__grid--expanded .review-card:nth-child(n + 4) {
+    animation: none;
+  }
 }
 
 .review-card {
